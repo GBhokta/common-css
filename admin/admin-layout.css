@@ -1,0 +1,174 @@
+/**
+ * @file admin-layout.css
+ * @brief Structural layout for the admin application.
+ *
+ * @purpose
+ * Provides a reusable layout for admin dashboards and
+ * management applications.
+ *
+ * @note
+ * Sidebar and header appearance are managed separately.
+ */
+
+/* =========================================
+   ADMIN APPLICATION LAYOUT
+========================================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* =========================================
+   ADMIN MAIN AREA
+========================================= */
+
+.admin-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+/* =========================================
+   ADMIN CONTENT AREA
+========================================= */
+
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-6);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   ADMIN CONTENT CONTAINER
+========================================= */
+
+.admin-content-inner {
+    width: 100%;
+    max-width: var(--container-2xl);
+    margin-inline: auto;
+}
+
+/* =========================================
+   ADMIN PAGE SECTION
+========================================= */
+
+.admin-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-page-section {
+    margin-bottom: var(--space-8);
+}
+
+.admin-page-section:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   ADMIN CONTENT GRID
+========================================= */
+
+.admin-content-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+}
+
+.admin-content-grid > * {
+    min-width: 0;
+}
+
+.admin-col-12 {
+    grid-column: span 12;
+}
+
+.admin-col-8 {
+    grid-column: span 8;
+}
+
+.admin-col-6 {
+    grid-column: span 6;
+}
+
+.admin-col-4 {
+    grid-column: span 4;
+}
+
+/* =========================================
+   ADMIN TWO-PANEL LAYOUT
+========================================= */
+
+.admin-two-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: var(--space-6);
+}
+
+/* =========================================
+   ADMIN SCROLL CONTAINERS
+========================================= */
+
+.admin-scroll-area {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1024px) {
+    .admin-content {
+        padding: var(--space-5);
+    }
+
+    .admin-two-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-col-8,
+    .admin-col-6,
+    .admin-col-4 {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-content {
+        padding: var(--space-4);
+    }
+
+    .admin-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+
+    .admin-col-12,
+    .admin-col-8,
+    .admin-col-6,
+    .admin-col-4 {
+        grid-column: span 1;
+    }
+
+    .admin-page-section {
+        margin-bottom: var(--space-6);
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-content {
+        padding: var(--space-3);
+    }
+}

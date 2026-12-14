@@ -1,0 +1,192 @@
+/**
+ * @file admin.css
+ * @brief Foundation styles for the reusable admin design system.
+ *
+ * @purpose
+ * Establishes common styling conventions for admin interfaces.
+ *
+ * @note
+ * Uses the existing global design tokens.
+ * Layout, sidebar, header and dashboard styles belong in
+ * their respective stylesheets.
+ */
+
+/* =========================================
+   ADMIN ROOT
+========================================= */
+
+.admin {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-body, sans-serif);
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--color-text-primary, #222);
+    background: var(--color-background, #f8f9fa);
+}
+
+/* =========================================
+   ADMIN TEXT
+========================================= */
+
+.admin-text-primary {
+    color: var(--color-text-primary);
+}
+
+.admin-text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.admin-text-muted {
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   ADMIN SURFACES
+========================================= */
+
+.admin-surface {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.admin-surface-elevated {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   ADMIN PAGE TYPOGRAPHY
+========================================= */
+
+.admin-page-title {
+    margin: 0;
+    font-family: var(--font-heading, inherit);
+    font-size: var(--text-2xl, 1.5rem);
+    font-weight: var(--font-bold, 700);
+    line-height: var(--leading-tight, 1.25);
+    color: var(--color-text-primary);
+}
+
+.admin-page-description {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: var(--leading-relaxed, 1.625);
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   ADMIN PAGE HEADER
+========================================= */
+
+.admin-page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.admin-page-heading-content {
+    min-width: 0;
+    flex: 1;
+}
+
+/* =========================================
+   ADMIN TOOLBAR
+========================================= */
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.admin-toolbar-start,
+.admin-toolbar-end {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* =========================================
+   ADMIN DIVIDERS
+========================================= */
+
+.admin-divider {
+    width: 100%;
+    height: 1px;
+    border: 0;
+    background: var(--color-border);
+    margin-block: var(--space-4);
+}
+
+/* =========================================
+   ADMIN EMPTY STATES
+========================================= */
+
+.admin-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-12);
+    color: var(--color-text-secondary);
+}
+
+.admin-empty-state-title {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold, 600);
+    color: var(--color-text-primary);
+}
+
+.admin-empty-state-description {
+    max-width: 480px;
+    margin: var(--space-2) 0 0;
+    line-height: var(--leading-relaxed);
+}
+
+/* =========================================
+   ADMIN RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+    .admin-page-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-toolbar {
+        align-items: stretch;
+    }
+
+    .admin-toolbar-start,
+    .admin-toolbar-end {
+        width: 100%;
+    }
+
+    .admin-page-title {
+        font-size: var(--text-xl);
+    }
+
+    .admin-empty-state {
+        padding: var(--space-8);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.admin :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}

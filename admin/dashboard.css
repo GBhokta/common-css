@@ -1,0 +1,348 @@
+/**
+ * @file dashboard.css
+ * @brief Reusable admin dashboard page styles.
+ *
+ * @purpose
+ * Defines dashboard sections, page headings, content grids,
+ * panel layouts and dashboard-specific responsive behavior.
+ *
+ * @note
+ * Individual widget appearance belongs in dashboard-widgets.css.
+ * Chart appearance belongs in dashboard-charts.css.
+ * Shared admin layout belongs in admin-layout.css.
+ */
+
+/* =========================================
+   DASHBOARD ROOT
+========================================= */
+
+.admin-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.admin-dashboard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.admin-dashboard-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.admin-dashboard-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold, 700);
+    line-height: var(--leading-tight);
+}
+
+.admin-dashboard-description {
+    max-width: 640px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal, 1.5);
+}
+
+/* =========================================
+   DASHBOARD HEADER ACTIONS
+========================================= */
+
+.admin-dashboard-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* =========================================
+   DASHBOARD SECTION
+========================================= */
+
+.admin-dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-dashboard-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.admin-dashboard-section-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold, 600);
+}
+
+.admin-dashboard-section-description {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-dashboard-col-12 {
+    grid-column: span 12;
+}
+
+.admin-dashboard-col-8 {
+    grid-column: span 8;
+}
+
+.admin-dashboard-col-6 {
+    grid-column: span 6;
+}
+
+.admin-dashboard-col-4 {
+    grid-column: span 4;
+}
+
+.admin-dashboard-col-3 {
+    grid-column: span 3;
+}
+
+/* =========================================
+   DASHBOARD PANELS
+========================================= */
+
+.admin-dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+    padding: var(--space-5);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+
+.admin-dashboard-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.admin-dashboard-panel-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold, 600);
+}
+
+.admin-dashboard-panel-body {
+    min-width: 0;
+}
+
+.admin-dashboard-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* =========================================
+   DASHBOARD TWO-COLUMN LAYOUT
+========================================= */
+
+.admin-dashboard-two-column {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: var(--space-5);
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   DASHBOARD THREE-COLUMN LAYOUT
+========================================= */
+
+.admin-dashboard-three-column {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   DASHBOARD FILTERS
+========================================= */
+
+.admin-dashboard-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.admin-dashboard-filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* =========================================
+   DASHBOARD EMPTY STATE
+========================================= */
+
+.admin-dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+
+    min-height: 220px;
+    padding: var(--space-8);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.admin-dashboard-empty-title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold, 600);
+}
+
+.admin-dashboard-empty-description {
+    max-width: 420px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+    .admin-dashboard-col-3,
+    .admin-dashboard-col-4 {
+        grid-column: span 6;
+    }
+
+    .admin-dashboard-two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-three-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    .admin-dashboard {
+        gap: var(--space-6);
+    }
+
+    .admin-dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-dashboard-title {
+        font-size: var(--text-xl);
+    }
+
+    .admin-dashboard-actions {
+        width: 100%;
+    }
+
+    .admin-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard-col-12,
+    .admin-dashboard-col-8,
+    .admin-dashboard-col-6,
+    .admin-dashboard-col-4,
+    .admin-dashboard-col-3 {
+        grid-column: span 2;
+    }
+
+    .admin-dashboard-three-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-col-12,
+    .admin-dashboard-col-8,
+    .admin-dashboard-col-6,
+    .admin-dashboard-col-4,
+    .admin-dashboard-col-3 {
+        grid-column: span 1;
+    }
+
+    .admin-dashboard-panel {
+        padding: var(--space-4);
+    }
+
+    .admin-dashboard-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-dashboard-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

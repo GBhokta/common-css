@@ -1,0 +1,344 @@
+/**
+ * @file admin-header.css
+ * @brief Reusable header styles for admin applications.
+ *
+ * @purpose
+ * Provides a responsive top header with navigation controls,
+ * search, notifications and user profile actions.
+ *
+ * @note
+ * Uses existing global design tokens.
+ * Dropdown behavior is handled by React and dropdown.css.
+ */
+
+/* =========================================
+   ADMIN HEADER
+========================================= */
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: 72px;
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* =========================================
+   HEADER LEFT
+========================================= */
+
+.admin-header-start {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--space-4);
+}
+
+.admin-header-title-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--space-1);
+}
+
+.admin-header-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold, 600);
+    color: var(--color-text-primary);
+    line-height: var(--leading-tight);
+}
+
+.admin-header-subtitle {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   SIDEBAR TOGGLE
+========================================= */
+
+.admin-header-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.admin-header-toggle:hover {
+    background: var(--color-surface-alt);
+}
+
+.admin-header-toggle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   BREADCRUMBS
+========================================= */
+
+.admin-header-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+}
+
+.admin-header-breadcrumbs a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.admin-header-breadcrumbs a:hover {
+    color: var(--brand-primary);
+}
+
+.admin-header-breadcrumb-separator {
+    color: var(--color-text-muted);
+}
+
+.admin-header-breadcrumb-current {
+    color: var(--color-text-primary);
+    font-weight: var(--font-medium, 500);
+}
+
+/* =========================================
+   HEADER RIGHT
+========================================= */
+
+.admin-header-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: var(--space-3);
+}
+
+/* =========================================
+   HEADER SEARCH
+========================================= */
+
+.admin-header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(280px, 25vw);
+}
+
+.admin-header-search input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: var(--space-2) var(--space-3);
+    padding-left: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+
+.admin-header-search input:focus {
+    border-color: var(--brand-primary);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+}
+
+.admin-header-search-icon {
+    position: absolute;
+    left: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+/* =========================================
+   HEADER ACTION BUTTONS
+========================================= */
+
+.admin-header-action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-header-action:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+}
+
+.admin-header-action:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   NOTIFICATION INDICATOR
+========================================= */
+
+.admin-header-notification-dot {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--color-surface);
+    border-radius: var(--radius-full);
+    background: var(--color-danger);
+}
+
+.admin-header-notification-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: var(--space-1);
+    border: 2px solid var(--color-surface);
+    border-radius: var(--radius-full);
+    background: var(--color-danger);
+    color: var(--color-text-light);
+    font-size: 10px;
+    font-weight: var(--font-semibold, 600);
+}
+
+/* =========================================
+   USER PROFILE
+========================================= */
+
+.admin-header-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--color-border);
+    cursor: pointer;
+}
+
+.admin-header-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-header-user-name {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold, 600);
+    color: var(--color-text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-header-user-role {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   HEADER DIVIDER
+========================================= */
+
+.admin-header-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--color-border);
+}
+
+/* =========================================
+   RESPONSIVE HEADER
+========================================= */
+
+@media (max-width: 1024px) {
+    .admin-header {
+        padding-inline: var(--space-4);
+    }
+
+    .admin-header-search {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        min-height: 64px;
+        padding: var(--space-3);
+    }
+
+    .admin-header-search {
+        display: none;
+    }
+
+    .admin-header-user-info {
+        display: none;
+    }
+
+    .admin-header-start {
+        gap: var(--space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header {
+        gap: var(--space-2);
+    }
+
+    .admin-header-end {
+        gap: var(--space-1);
+    }
+
+    .admin-header-subtitle,
+    .admin-header-breadcrumbs {
+        display: none;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-header-toggle,
+    .admin-header-action {
+        transition: none;
+    }
+}

@@ -1,0 +1,397 @@
+
+/* ============================================================
+   FILE: navigation.css
+   LOCATION: src/styles/layout/navigation.css
+   PURPOSE: Controls the website's primary navigation system.
+   INCLUDES: Desktop menu, dropdowns, mobile menu and states.
+============================================================ */
+
+
+/* ============================================================
+   1. NAVIGATION ROOT
+============================================================ */
+
+.site-navigation {
+    position: relative;                         /* Establishes positioning context for dropdowns */
+    z-index: 100;                               /* Keeps navigation above normal page content */
+    width: 100%;                                /* Occupies the full available width */
+    background-color: var(--brand-primary-dark); /* Uses the Sabha's dark green brand colour */
+    color: var(--color-text-light);             /* Sets the default navigation text colour */
+    border-bottom: 3px solid var(--brand-secondary); /* Adds a subtle brand-colour boundary */
+}
+
+
+/* ============================================================
+   2. NAVIGATION CONTAINER
+============================================================ */
+
+.nav-container {
+    width: min(
+        calc(100% - 2 * var(--page-padding)),
+        var(--container-2xl)
+    );                                          /* Responsive width with a maximum content width */
+
+    min-height: 56px;                           /* Maintains consistent navigation height */
+    margin-inline: auto;                        /* Horizontally centres the navigation container */
+
+    display: flex;                              /* Enables flexible alignment of navigation items */
+    align-items: center;                        /* Vertically centres navigation items */
+    justify-content: center;                    /* Horizontally centres the navigation menu */
+}
+
+
+/* ============================================================
+   3. NAVIGATION LIST
+============================================================ */
+
+.nav-list {
+    display: flex;                              /* Places navigation items in a horizontal row */
+    align-items: center;                        /* Vertically aligns all navigation items */
+    justify-content: center;                    /* Centres the navigation links */
+    gap: clamp(1rem, 2.5vw, 2rem);              /* Adjusts spacing according to screen width */
+    list-style: none;                           /* Removes default list bullets */
+    margin: 0;                                  /* Removes default list margin */
+    padding: 0;                                 /* Removes default list padding */
+}
+
+
+/* ============================================================
+   4. NAVIGATION ITEM
+============================================================ */
+
+.nav-item {
+    position: relative;                         /* Provides positioning context for dropdown menus */
+    display: flex;                              /* Allows alignment of links and dropdown indicators */
+    align-items: center;                        /* Vertically centres the item content */
+}
+
+
+/* ============================================================
+   5. NAVIGATION LINKS
+============================================================ */
+
+.nav-link {
+    position: relative;                          /* Provides positioning context for active underline */
+    display: inline-flex;                        /* Aligns link text and optional icons */
+    align-items: center;                         /* Vertically centres link content */
+    justify-content: center;                     /* Horizontally centres link content */
+
+    min-height: 56px;                            /* Makes the full navigation item easy to click */
+    padding-inline: 0.5rem;                      /* Adds horizontal space around link text */
+
+    color: var(--color-text-light);              /* Uses light text against dark green background */
+    font-size: var(--text-sm);                   /* Uses the standard small text size */
+    font-weight: var(--font-medium);             /* Uses medium font weight for readability */
+    white-space: nowrap;                         /* Prevents navigation labels from wrapping */
+
+    transition: color 0.2s ease;                 /* Smoothly transitions text colour on hover */
+}
+
+
+/* Navigation hover state */
+.nav-link:hover {
+    color: #e8c99c;                             /* Highlights the link with a warm accent colour */
+}
+
+
+/* Navigation active state */
+.nav-link.active {
+    color: #e8c99c;                             /* Highlights the currently selected page */
+}
+
+
+/* Active link underline */
+.nav-link.active::after {
+    content: "";                                /* Creates the underline pseudo-element */
+    position: absolute;                         /* Positions underline relative to the link */
+    bottom: 0;                                  /* Places underline at the bottom of the link */
+    left: 0;                                    /* Aligns underline with the left edge */
+    width: 100%;                                /* Makes underline span the complete link width */
+    height: 3px;                                /* Sets underline thickness */
+    background-color: #e8c99c;                  /* Uses the navigation accent colour */
+    border-radius: 3px 3px 0 0;                /* Softens the top corners of the underline */
+}
+
+
+/* ============================================================
+   6. DROPDOWN MENU
+============================================================ */
+
+.nav-dropdown {
+    position: absolute;                         /* Positions dropdown relative to its parent item */
+    top: 100%;                                  /* Places dropdown directly below its parent */
+    left: 0;                                    /* Aligns dropdown with the parent item's left edge */
+
+    min-width: 220px;                           /* Prevents dropdown from becoming too narrow */
+    padding: 0.5rem 0;                          /* Adds vertical space inside the dropdown */
+
+    background-color: var(--color-surface);     /* Uses the standard surface background */
+    border: 1px solid var(--color-border);      /* Defines the dropdown boundary */
+    border-radius: 0 0 8px 8px;                /* Rounds the bottom corners */
+    box-shadow: 0 8px 20px var(--shadow-color-strong); /* Adds depth below the dropdown */
+
+    list-style: none;                           /* Removes default list bullets */
+    opacity: 0;                                 /* Hides dropdown visually by default */
+    visibility: hidden;                         /* Prevents interaction while hidden */
+    transform: translateY(8px);                 /* Slightly offsets dropdown before appearing */
+
+    transition:
+        opacity 0.2s ease,                      /* Animates dropdown visibility */
+        transform 0.2s ease,                    /* Animates dropdown movement */
+        visibility 0.2s ease;                   /* Animates visibility state */
+}
+
+
+/* Shows dropdown when parent is hovered or keyboard-focused */
+.nav-item:hover > .nav-dropdown,
+.nav-item:focus-within > .nav-dropdown,
+.nav-item.dropdown-open > .nav-dropdown {
+    opacity: 1;                                 /* Makes dropdown visible */
+    visibility: visible;                        /* Allows interaction with dropdown */
+    transform: translateY(0);                   /* Moves dropdown into its final position */
+}
+
+
+/* Dropdown links */
+.nav-dropdown .nav-link {
+    display: flex;                              /* Makes each dropdown link occupy its own row */
+    justify-content: flex-start;                /* Aligns dropdown text to the left */
+    min-height: auto;                           /* Removes the main navigation minimum height */
+    width: 100%;                                /* Makes the complete row clickable */
+    padding: 0.75rem 1rem;                      /* Adds comfortable clickable spacing */
+
+    color: var(--color-text-primary);           /* Uses dark text on the light dropdown background */
+    font-size: var(--text-sm);                  /* Maintains consistent text sizing */
+}
+
+
+/* Dropdown link hover */
+.nav-dropdown .nav-link:hover {
+    color: var(--brand-primary);                /* Changes text to the primary brand green */
+    background-color: var(--color-surface-alt); /* Highlights the hovered dropdown row */
+}
+
+
+/* Removes the main navigation underline from dropdown links */
+.nav-dropdown .nav-link.active::after {
+    display: none;                              /* Prevents the main-menu underline inside dropdowns */
+}
+
+
+/* ============================================================
+   7. DROPDOWN INDICATOR
+============================================================ */
+
+.dropdown-indicator {
+    display: inline-block;                      /* Allows transform and spacing properties */
+    margin-left: 0.4rem;                        /* Separates the indicator from link text */
+    width: 7px;                                 /* Sets indicator width */
+    height: 7px;                                /* Sets indicator height */
+
+    border-right: 1.5px solid currentColor;     /* Creates the right side of the arrow */
+    border-bottom: 1.5px solid currentColor;    /* Creates the bottom side of the arrow */
+
+    transform: rotate(45deg) translateY(-2px);  /* Rotates the borders into a downward arrow */
+    transition: transform 0.2s ease;            /* Animates arrow rotation */
+}
+
+
+/* Rotates indicator when dropdown is open */
+.nav-item.dropdown-open .dropdown-indicator {
+    transform: rotate(225deg) translateY(-2px); /* Changes arrow direction to indicate open state */
+}
+
+
+/* ============================================================
+   8. MOBILE MENU TOGGLE BUTTON
+============================================================ */
+
+.nav-toggle {
+    display: none;                              /* Hides hamburger button on desktop */
+
+    width: 42px;                                /* Defines toggle button width */
+    height: 42px;                               /* Defines toggle button height */
+
+    align-items: center;                        /* Vertically centres hamburger icon */
+    justify-content: center;                    /* Horizontally centres hamburger icon */
+
+    border: 1px solid rgb(255 255 255 / 30%);   /* Adds a subtle button boundary */
+    border-radius: 6px;                         /* Slightly rounds button corners */
+
+    background-color: transparent;              /* Keeps button background transparent */
+    color: var(--color-text-light);             /* Uses light icon colour */
+
+    cursor: pointer;                            /* Displays pointer cursor */
+}
+
+
+/* Hamburger icon lines container */
+.nav-toggle-icon {
+    display: flex;                              /* Arranges icon lines vertically */
+    flex-direction: column;                     /* Stacks icon lines */
+    justify-content: center;                    /* Centres the lines vertically */
+    gap: 5px;                                   /* Adds spacing between icon lines */
+}
+
+
+/* Individual hamburger line */
+.nav-toggle-icon span {
+    display: block;                             /* Makes each line a block element */
+    width: 21px;                                /* Sets hamburger line width */
+    height: 2px;                                /* Sets hamburger line thickness */
+    background-color: currentColor;             /* Inherits the button text colour */
+    border-radius: 2px;                         /* Softens line edges */
+    transition: transform 0.2s ease, opacity 0.2s ease; /* Animates hamburger-to-close transition */
+}
+
+
+/* Hamburger first line when menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);   /* Rotates first line into the close icon */
+}
+
+
+/* Hamburger middle line when menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2) {
+    opacity: 0;                                 /* Hides middle line */
+}
+
+
+/* Hamburger last line when menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg); /* Rotates last line into the close icon */
+}
+
+
+/* ============================================================
+   9. MOBILE NAVIGATION
+============================================================ */
+
+@media (max-width: 768px) {
+
+    /* Navigation container on mobile */
+    .nav-container {
+        min-height: 56px;                       /* Maintains navigation bar height */
+        justify-content: space-between;         /* Separates menu and toggle button */
+        position: relative;                     /* Provides positioning context for mobile menu */
+    }
+
+    /* Displays hamburger toggle button */
+    .nav-toggle {
+        display: inline-flex;                   /* Shows the mobile menu button */
+    }
+
+    /* Mobile navigation list */
+    .nav-list {
+        position: absolute;                      /* Positions menu below the navigation bar */
+        top: 100%;                             /* Places menu directly below navigation */
+        left: calc(-1 * var(--page-padding));   /* Extends menu to the container's left edge */
+        width: calc(100% + 2 * var(--page-padding)); /* Uses full available screen width */
+
+        display: none;                          /* Hides mobile menu until React opens it */
+        flex-direction: column;                 /* Stacks navigation items vertically */
+        align-items: stretch;                   /* Makes items fill available width */
+        gap: 0;                                 /* Removes desktop horizontal spacing */
+
+        padding: 0.5rem var(--page-padding);    /* Adds internal menu spacing */
+
+        background-color: var(--brand-primary-dark); /* Keeps the dark green navigation background */
+        border-top: 1px solid rgb(255 255 255 / 15%); /* Separates mobile menu from navigation bar */
+        box-shadow: 0 8px 16px var(--shadow-color-strong); /* Adds depth below mobile menu */
+
+        z-index: 100;                           /* Keeps mobile menu above page content */
+    }
+
+    /* Displays mobile menu when React adds the open class */
+    .nav-list.mobile-open {
+        display: flex;                          /* Makes mobile navigation visible */
+    }
+
+    /* Mobile navigation items */
+    .nav-item {
+        width: 100%;                            /* Makes each navigation item full width */
+        flex-direction: column;                 /* Allows dropdowns to appear below their parent */
+        align-items: stretch;                   /* Stretches children to full width */
+        border-bottom: 1px solid rgb(255 255 255 / 12%); /* Separates navigation rows */
+    }
+
+    /* Mobile navigation links */
+    .nav-link {
+        justify-content: flex-start;            /* Aligns mobile link text to the left */
+        width: 100%;                            /* Makes complete row clickable */
+        min-height: 48px;                       /* Provides a comfortable touch target */
+        padding-inline: 0.75rem;                /* Adds horizontal touch spacing */
+        font-size: var(--text-sm);              /* Maintains readable mobile text */
+    }
+
+    /* Mobile dropdown menu */
+    .nav-dropdown {
+        position: static;                       /* Places dropdown inside normal document flow */
+        display: none;                          /* Hides dropdown until its parent is opened */
+        width: 100%;                            /* Uses the full parent width */
+        min-width: 0;                           /* Removes desktop minimum width */
+
+        padding: 0;                             /* Removes desktop dropdown padding */
+        background-color: rgb(0 0 0 / 12%);    /* Slightly darkens the dropdown area */
+
+        border: 0;                              /* Removes desktop dropdown border */
+        border-radius: 0;                       /* Removes desktop corner rounding */
+        box-shadow: none;                       /* Removes desktop shadow */
+
+        opacity: 1;                             /* Avoids desktop opacity animation */
+        visibility: visible;                    /* Allows interaction when displayed */
+        transform: none;                        /* Removes desktop dropdown movement */
+        transition: none;                       /* Disables desktop dropdown transition */
+    }
+
+    /* Opens mobile dropdown using React state */
+    .nav-item.dropdown-open > .nav-dropdown {
+        display: block;                         /* Displays the selected mobile dropdown */
+    }
+
+    /* Mobile dropdown links */
+    .nav-dropdown .nav-link {
+        min-height: 44px;                       /* Maintains comfortable touch target */
+        padding-left: 2rem;                     /* Indents nested navigation links */
+        color: var(--color-text-light);         /* Uses light text on dark mobile menu */
+    }
+
+    /* Mobile dropdown hover */
+    .nav-dropdown .nav-link:hover {
+        color: #e8c99c;                          /* Highlights dropdown link */
+        background-color: rgb(255 255 255 / 8%); /* Adds subtle hover background */
+    }
+
+    /* Mobile active link underline */
+    .nav-link.active::after {
+        display: none;                          /* Removes desktop underline on mobile */
+    }
+}
+
+
+/* ============================================================
+   10. ACCESSIBILITY
+============================================================ */
+
+/* Visible keyboard focus for navigation links */
+.nav-link:focus-visible,
+.nav-toggle:focus-visible {
+    outline: 3px solid #e8c99c;                /* Highlights focused interactive elements */
+    outline-offset: 3px;                        /* Separates focus outline from element */
+}
+
+
+/* ============================================================
+   11. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* Reduces animation for users who prefer less motion */
+    .nav-link,
+    .nav-dropdown,
+    .dropdown-indicator,
+    .nav-toggle-icon span {
+        transition: none;                       /* Removes animated transitions */
+    }
+}

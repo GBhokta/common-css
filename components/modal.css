@@ -1,0 +1,380 @@
+
+/**
+ * @file modal.css
+ * @brief Reusable modal and dialog component styles.
+ *
+ * @purpose
+ * Provides consistent styling for modal overlays, dialog containers,
+ * headers, bodies, footers, and specialized modal variants.
+ *
+ * @note
+ * Uses centralized design tokens from base and utilities stylesheets.
+ * JavaScript/React should manage focus trapping, Escape handling,
+ * body scroll locking, and modal visibility.
+ */
+
+
+/* =========================================================
+   1. MODAL OVERLAY
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: var(--z-modal);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--space-6);
+
+    background: var(--overlay-dark);
+
+    overflow-y: auto;
+
+    animation: modal-overlay-fade 0.2s ease-out;
+}
+
+
+/* =========================================================
+   2. MODAL CONTAINER
+   ========================================================= */
+
+.modal {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 560px;
+
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+
+    overflow: hidden;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-modal);
+
+    box-shadow: var(--shadow-modal);
+
+    animation: modal-content-enter 0.25s ease-out;
+}
+
+
+/* =========================================================
+   3. MODAL SIZE VARIANTS
+   ========================================================= */
+
+.modal-sm {
+    max-width: 380px;
+}
+
+.modal-lg {
+    max-width: 760px;
+}
+
+.modal-xl {
+    max-width: 1000px;
+}
+
+.modal-full {
+    max-width: 1200px;
+}
+
+
+/* =========================================================
+   4. MODAL HEADER
+   ========================================================= */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-4);
+
+    padding: var(--space-5) var(--space-6);
+
+    border-bottom: 1px solid var(--color-border);
+
+    flex-shrink: 0;
+}
+
+.modal-title {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-heading);
+
+    color: var(--color-text-primary);
+}
+
+
+/* =========================================================
+   5. MODAL CLOSE BUTTON
+   ========================================================= */
+
+.modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--text-xl);
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.modal-close:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+}
+
+.modal-close:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   6. MODAL BODY
+   ========================================================= */
+
+.modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    padding: var(--space-6);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    color: var(--color-text-primary);
+}
+
+.modal-description {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+
+/* =========================================================
+   7. MODAL FOOTER
+   ========================================================= */
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+
+    padding: var(--space-4) var(--space-6);
+
+    background: var(--color-surface-alt);
+
+    border-top: 1px solid var(--color-border);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   8. CONFIRMATION MODAL
+   ========================================================= */
+
+.modal-confirmation {
+    max-width: 420px;
+}
+
+.modal-confirmation .modal-body {
+    text-align: center;
+}
+
+
+/* =========================================================
+   9. IMAGE MODAL
+   ========================================================= */
+
+.modal-image {
+    max-width: 900px;
+
+    background: var(--color-surface-dark);
+}
+
+.modal-image .modal-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    overflow: auto;
+}
+
+.modal-image img {
+    display: block;
+
+    max-width: 100%;
+    max-height: calc(100vh - 10rem);
+    max-height: calc(100dvh - 10rem);
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   10. MODAL SCROLLBAR
+   ========================================================= */
+
+.modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}
+
+
+/* =========================================================
+   11. ANIMATIONS
+   ========================================================= */
+
+@keyframes modal-overlay-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .modal-overlay {
+        align-items: flex-end;
+
+        padding: var(--space-3);
+    }
+
+    .modal {
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+
+        border-radius: var(--radius-lg);
+    }
+
+    .modal-header {
+        padding: var(--space-4);
+    }
+
+    .modal-title {
+        font-size: var(--text-lg);
+    }
+
+    .modal-body {
+        padding: var(--space-4);
+    }
+
+    .modal-footer {
+        padding: var(--space-4);
+
+        gap: var(--space-2);
+    }
+
+    .modal-footer .btn {
+        flex: 1;
+    }
+
+    .modal-image .modal-body {
+        padding: 0;
+    }
+
+    .modal-image img {
+        max-height: calc(100vh - 8rem);
+        max-height: calc(100dvh - 8rem);
+    }
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .modal-overlay,
+    .modal {
+        animation: none;
+    }
+
+    .modal-close {
+        transition: none;
+    }
+}

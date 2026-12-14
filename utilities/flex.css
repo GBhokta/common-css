@@ -1,0 +1,299 @@
+
+/*
+ * File: flexbox.css
+ *
+ * @brief Provides reusable Flexbox layout primitives.
+ * @purpose Standardize flexible layouts, alignment and distribution.
+ * @note All spacing values must come from base/spacing.css.
+ */
+
+
+/* ==========================================================================
+   1. BASE FLEX CONTAINER
+   ========================================================================== */
+
+.flex {
+    display: flex;              /* Enable Flexbox */
+    min-width: 0;               /* Prevent unwanted horizontal overflow */
+}
+
+
+/* ==========================================================================
+   2. FLEX DIRECTION
+   ========================================================================== */
+
+.flex-row {
+    flex-direction: row;        /* Arrange children horizontally */
+}
+
+.flex-row-reverse {
+    flex-direction: row-reverse; /* Reverse horizontal order */
+}
+
+.flex-column {
+    flex-direction: column;     /* Arrange children vertically */
+}
+
+.flex-column-reverse {
+    flex-direction: column-reverse; /* Reverse vertical order */
+}
+
+
+/* ==========================================================================
+   3. FLEX WRAPPING
+   ========================================================================== */
+
+.flex-wrap {
+    flex-wrap: wrap;            /* Allow children to move to another line */
+}
+
+.flex-nowrap {
+    flex-wrap: nowrap;          /* Keep children on one line */
+}
+
+.flex-wrap-reverse {
+    flex-wrap: wrap-reverse;    /* Wrap in reverse cross-axis direction */
+}
+
+
+/* ==========================================================================
+   4. JUSTIFY CONTENT
+   ========================================================================== */
+
+.justify-start {
+    justify-content: flex-start; /* Align children at the start */
+}
+
+.justify-center {
+    justify-content: center;    /* Centre children horizontally */
+}
+
+.justify-end {
+    justify-content: flex-end;  /* Align children at the end */
+}
+
+.justify-between {
+    justify-content: space-between; /* Distribute space between children */
+}
+
+.justify-around {
+    justify-content: space-around; /* Distribute space around children */
+}
+
+.justify-evenly {
+    justify-content: space-evenly; /* Distribute equal spacing */
+}
+
+
+/* ==========================================================================
+   5. ALIGN ITEMS
+   ========================================================================== */
+
+.items-start {
+    align-items: flex-start;    /* Align children at the cross-axis start */
+}
+
+.items-center {
+    align-items: center;       /* Centre children on the cross-axis */
+}
+
+.items-end {
+    align-items: flex-end;     /* Align children at the cross-axis end */
+}
+
+.items-stretch {
+    align-items: stretch;      /* Stretch children across the cross-axis */
+}
+
+.items-baseline {
+    align-items: baseline;     /* Align children by text baseline */
+}
+
+
+/* ==========================================================================
+   6. ALIGN CONTENT
+   ========================================================================== */
+
+.content-start {
+    align-content: flex-start; /* Pack multiple lines at the start */
+}
+
+.content-center {
+    align-content: center;     /* Centre multiple lines */
+}
+
+.content-end {
+    align-content: flex-end;   /* Pack multiple lines at the end */
+}
+
+.content-between {
+    align-content: space-between; /* Distribute lines between */
+}
+
+.content-around {
+    align-content: space-around; /* Distribute space around lines */
+}
+
+.content-evenly {
+    align-content: space-evenly; /* Distribute equal spacing */
+}
+
+
+/* ==========================================================================
+   7. ALIGN SELF
+   ========================================================================== */
+
+.self-auto {
+    align-self: auto;          /* Use parent alignment */
+}
+
+.self-start {
+    align-self: flex-start;    /* Align individual item at start */
+}
+
+.self-center {
+    align-self: center;        /* Centre individual item */
+}
+
+.self-end {
+    align-self: flex-end;      /* Align individual item at end */
+}
+
+.self-stretch {
+    align-self: stretch;       /* Stretch individual item */
+}
+
+.self-baseline {
+    align-self: baseline;      /* Align individual item by baseline */
+}
+
+
+/* ==========================================================================
+   8. FLEX GROW AND SHRINK
+   ========================================================================== */
+
+.flex-1 {
+    flex: 1 1 0%;              /* Grow and shrink equally */
+}
+
+.flex-auto {
+    flex: 1 1 auto;            /* Grow and shrink based on content */
+}
+
+.flex-initial {
+    flex: 0 1 auto;            /* Allow shrinking without growing */
+}
+
+.flex-none {
+    flex: none;                /* Prevent growing and shrinking */
+}
+
+.grow {
+    flex-grow: 1;              /* Allow item to occupy available space */
+}
+
+.grow-0 {
+    flex-grow: 0;              /* Prevent item from growing */
+}
+
+.shrink {
+    flex-shrink: 1;            /* Allow item to shrink */
+}
+
+.shrink-0 {
+    flex-shrink: 0;            /* Prevent item from shrinking */
+}
+
+
+/* ==========================================================================
+   9. FLEX BASIS
+   ========================================================================== */
+
+.basis-auto {
+    flex-basis: auto;          /* Use natural content size */
+}
+
+.basis-0 {
+    flex-basis: 0;             /* Start from zero basis */
+}
+
+.basis-full {
+    flex-basis: 100%;          /* Occupy full available width */
+}
+
+
+/* ==========================================================================
+   10. FLEX ITEM ORDER
+   ========================================================================== */
+
+.order-first {
+    order: -1;                 /* Move item to the beginning */
+}
+
+.order-last {
+    order: 1;                  /* Move item to the end */
+}
+
+.order-none {
+    order: 0;                  /* Use default ordering */
+}
+
+
+/* ==========================================================================
+   11. COMMON FLEX PATTERNS
+   ========================================================================== */
+
+/**
+ * @brief Horizontally and vertically centre children.
+ */
+
+.flex-center {
+    display: flex;             /* Enable Flexbox */
+    align-items: center;       /* Centre vertically */
+    justify-content: center;   /* Centre horizontally */
+}
+
+
+/**
+ * @brief Distribute children between the available horizontal space.
+ */
+
+.flex-between {
+    display: flex;             /* Enable Flexbox */
+    align-items: center;       /* Align vertically */
+    justify-content: space-between; /* Separate children */
+}
+
+
+/**
+ * @brief Stack children vertically.
+ */
+
+.flex-stack {
+    display: flex;             /* Enable Flexbox */
+    flex-direction: column;    /* Stack children */
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE FLEX UTILITIES
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+    .mobile-flex-column {
+        flex-direction: column; /* Stack children on smaller screens */
+    }
+
+    .mobile-flex-wrap {
+        flex-wrap: wrap;         /* Allow wrapping on smaller screens */
+    }
+
+    .mobile-justify-center {
+        justify-content: center; /* Centre children on smaller screens */
+    }
+
+    .mobile-items-start {
+        align-items: flex-start; /* Align children to start */
+    }
+}

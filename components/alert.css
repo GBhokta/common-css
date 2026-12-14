@@ -1,0 +1,218 @@
+
+/**
+ * @file alert.css
+ * @brief Reusable alert and notification message styles.
+ *
+ * @purpose
+ * Displays contextual feedback such as success, error,
+ * warning and informational messages.
+ *
+ * @note
+ * All colors, spacing, typography and radius values
+ * come from centralized design tokens.
+ *
+ * React manages alert visibility and dismissal.
+ */
+
+
+/* =========================================
+   1. Base Alert
+========================================= */
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    width: 100%;
+    padding: var(--space-4);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+
+/* =========================================
+   2. Alert Icon
+========================================= */
+
+.alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: var(--text-lg);
+}
+
+.alert-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert-title {
+    display: block;
+
+    margin: 0 0 var(--space-1);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.alert-message {
+    margin: 0;
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-normal);
+}
+
+
+/* =========================================
+   3. Alert Variants
+========================================= */
+
+/* Success */
+
+.alert-success {
+    color: var(--color-success-dark);
+    background-color: var(--color-success-soft);
+    border-color: var(--color-success);
+}
+
+/* Error */
+
+.alert-danger {
+    color: var(--color-danger-dark);
+    background-color: var(--color-danger-soft);
+    border-color: var(--color-danger);
+}
+
+/* Warning */
+
+.alert-warning {
+    color: var(--color-warning-dark);
+    background-color: var(--color-warning-soft);
+    border-color: var(--color-warning);
+}
+
+/* Information */
+
+.alert-info {
+    color: var(--color-info-dark);
+    background-color: var(--color-info-soft);
+    border-color: var(--color-info);
+}
+
+
+/* =========================================
+   4. Dismissible Alert
+========================================= */
+
+.alert-dismissible {
+    padding-inline-end: var(--space-3);
+}
+
+.alert-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 32px;
+    min-height: 32px;
+
+    padding: var(--space-1);
+
+    color: inherit;
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--text-lg);
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.alert-close:hover {
+    background-color: var(--color-overlay);
+}
+
+.alert-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   5. Compact Alert
+========================================= */
+
+.alert-compact {
+    padding: var(--space-2) var(--space-3);
+}
+
+
+/* =========================================
+   6. Alert Actions
+========================================= */
+
+.alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    margin-top: var(--space-3);
+}
+
+.alert-actions button,
+.alert-actions a {
+    cursor: pointer;
+}
+
+.alert-actions button:focus-visible,
+.alert-actions a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   7. Responsive
+========================================= */
+
+@media (max-width: 480px) {
+
+    .alert {
+        padding: var(--space-3);
+        gap: var(--space-2);
+    }
+
+    .alert-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* =========================================
+   8. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .alert-close {
+        transition: none;
+    }
+}

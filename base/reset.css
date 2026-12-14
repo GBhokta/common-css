@@ -1,0 +1,140 @@
+
+/*
+ * File: reset.css
+ *
+ * @brief Establish consistent browser defaults.
+ * @purpose Reduce browser inconsistencies and provide a predictable
+ *          starting point for application styling.
+ * @note Keep project-specific styles and design tokens out of this file.
+ */
+
+
+/* ==========================================================================
+   1. BOX MODEL
+   ========================================================================== */
+
+/* Make element dimensions predictable */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;             /* Include padding and border in dimensions */
+}
+
+
+/* ==========================================================================
+   2. MARGIN AND PADDING
+   ========================================================================== */
+
+/* Remove inconsistent browser spacing */
+* {
+    margin: 0;                          /* Remove default outer spacing */
+    padding: 0;                         /* Remove default inner spacing */
+}
+
+
+/* ==========================================================================
+   3. DOCUMENT
+   ========================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;     /* Prevent automatic text resizing in WebKit */
+    text-size-adjust: 100%;             /* Standard text resizing behaviour */
+}
+
+body {
+    min-height: 100vh;                  /* Ensure body covers the viewport */
+}
+
+
+/* ==========================================================================
+   4. MEDIA ELEMENTS
+   ========================================================================== */
+
+/* Make media elements responsive by default */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;                     /* Remove inline-element spacing */
+    max-width: 100%;                    /* Prevent overflow from parent */
+}
+
+
+/* ==========================================================================
+   5. FORM ELEMENTS
+   ========================================================================== */
+
+/* Inherit typography from the surrounding application */
+input,
+button,
+textarea,
+select {
+    font: inherit;                      /* Inherit font family, size and weight */
+}
+
+/* Remove browser-specific button appearance */
+button {
+    cursor: pointer;                    /* Indicate interactive behaviour */
+}
+
+
+/* ==========================================================================
+   6. LINKS
+   ========================================================================== */
+
+/* Remove default link decoration */
+a {
+    text-decoration: none;              /* Let the design system control decoration */
+}
+
+
+/* ==========================================================================
+   7. LISTS
+   ========================================================================== */
+
+/* Remove default list markers */
+ul,
+ol {
+    list-style: none;                   /* Remove bullets and numbering */
+}
+
+
+/* ==========================================================================
+   8. TABLES
+   ========================================================================== */
+
+/* Make table rendering predictable */
+table {
+    border-collapse: collapse;          /* Remove spacing between table cells */
+    border-spacing: 0;                  /* Explicitly remove cell spacing */
+}
+
+
+/* ==========================================================================
+   9. INTERACTIVE ELEMENTS
+   ========================================================================== */
+
+/* Remove browser-specific default appearance where appropriate */
+button,
+input,
+textarea,
+select {
+    border-radius: 0;                   /* Start with square corners */
+}
+
+/* Keep interactive elements keyboard-accessible */
+:focus {
+    outline: none;                      /* Allow controlled focus styling */
+}
+
+
+/* ==========================================================================
+   10. ACCESSIBILITY
+   ========================================================================== */
+
+/* Provide a visible focus indicator for keyboard navigation */
+:focus-visible {
+    outline: 2px solid currentColor;    /* Visible keyboard focus */
+    outline-offset: 3px;                /* Separate outline from element */
+}

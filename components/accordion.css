@@ -1,0 +1,387 @@
+
+/**
+ * @file accordion.css
+ * @brief Reusable accordion component styles.
+ *
+ * @purpose
+ * Provides expandable and collapsible content sections.
+ *
+ * @note
+ * Framework-independent CSS.
+ * React manages expanded state and accessibility attributes.
+ */
+
+
+/* =========================================================
+   1. ACCORDION CONTAINER
+   ========================================================= */
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    background: var(--color-surface);
+}
+
+
+/* =========================================================
+   2. ACCORDION ITEM
+   ========================================================= */
+
+.accordion-item {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   3. ACCORDION HEADER
+   ========================================================= */
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 56px;
+
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+
+    background: var(--color-surface);
+    border: none;
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.accordion-header:hover {
+    background: var(--color-surface-alt);
+}
+
+.accordion-header:focus-visible {
+    position: relative;
+    z-index: 1;
+
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+   4. ACCORDION TITLE
+   ========================================================= */
+
+.accordion-title {
+    flex: 1;
+
+    min-width: 0;
+
+    color: inherit;
+}
+
+.accordion-subtitle {
+    display: block;
+
+    margin-top: var(--space-1);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--text-xs);
+    font-weight: var(--font-normal);
+}
+
+
+/* =========================================================
+   5. ACCORDION ICON
+   ========================================================= */
+
+.accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+
+    transition:
+        transform 0.25s ease,
+        color 0.2s ease;
+}
+
+
+/* Chevron implementation */
+
+.accordion-chevron {
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(45deg);
+
+    transition: transform 0.25s ease;
+}
+
+
+/* Expanded icon state */
+
+.accordion-item.is-open .accordion-chevron {
+    transform: rotate(225deg);
+}
+
+.accordion-item.is-open .accordion-icon {
+    color: var(--brand-primary);
+}
+
+
+/* =========================================================
+   6. ACCORDION CONTENT
+   ========================================================= */
+
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    transition: grid-template-rows 0.25s ease;
+}
+
+.accordion-item.is-open .accordion-content {
+    grid-template-rows: 1fr;
+}
+
+
+/* Inner wrapper allows content to collapse */
+
+.accordion-content-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* Actual content */
+
+.accordion-body {
+    padding: var(--space-4) var(--space-5);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+
+/* =========================================================
+   7. ACTIVE STATE
+   ========================================================= */
+
+.accordion-item.is-open > .accordion-header {
+    color: var(--brand-primary);
+
+    background: var(--brand-primary-soft);
+}
+
+.accordion-item.is-open > .accordion-header .accordion-icon {
+    color: var(--brand-primary);
+}
+
+
+/* =========================================================
+   8. DISABLED STATE
+   ========================================================= */
+
+.accordion-item.is-disabled > .accordion-header,
+.accordion-header:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.accordion-item.is-disabled > .accordion-header:hover,
+.accordion-header:disabled:hover {
+    background: var(--color-surface);
+}
+
+
+/* =========================================================
+   9. ACCORDION VARIANTS
+   ========================================================= */
+
+/* Borderless */
+
+.accordion-flush {
+    border: none;
+    border-radius: 0;
+}
+
+.accordion-flush .accordion-item {
+    border-radius: 0;
+}
+
+
+/* Separated cards */
+
+.accordion-separated {
+    gap: var(--space-3);
+
+    border: none;
+    overflow: visible;
+    background: transparent;
+}
+
+.accordion-separated .accordion-item {
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface);
+}
+
+
+/* Compact */
+
+.accordion-compact .accordion-header {
+    min-height: 44px;
+
+    padding: var(--space-3) var(--space-4);
+
+    font-size: var(--text-sm);
+}
+
+.accordion-compact .accordion-body {
+    padding: var(--space-3) var(--space-4);
+}
+
+
+/* Spacious */
+
+.accordion-spacious .accordion-header {
+    min-height: 64px;
+
+    padding: var(--space-5) var(--space-6);
+}
+
+.accordion-spacious .accordion-body {
+    padding: var(--space-5) var(--space-6);
+}
+
+
+/* =========================================================
+   10. NESTED ACCORDION
+   ========================================================= */
+
+.accordion-nested {
+    margin-top: var(--space-3);
+    margin-left: var(--space-4);
+
+    border: none;
+    border-left: 2px solid var(--color-border);
+
+    border-radius: 0;
+}
+
+.accordion-nested .accordion-header {
+    padding-left: var(--space-4);
+}
+
+
+/* =========================================================
+   11. ACCORDION WITH LEADING ICON
+   ========================================================= */
+
+.accordion-header-content {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    min-width: 0;
+    flex: 1;
+}
+
+.accordion-leading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .accordion-header {
+        min-height: 52px;
+
+        padding: var(--space-3) var(--space-4);
+
+        font-size: var(--text-sm);
+    }
+
+    .accordion-body {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .accordion-spacious .accordion-header {
+        padding: var(--space-4);
+    }
+
+    .accordion-spacious .accordion-body {
+        padding: var(--space-4);
+    }
+
+    .accordion-nested {
+        margin-left: var(--space-2);
+    }
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accordion-content,
+    .accordion-icon,
+    .accordion-chevron,
+    .accordion-header {
+        transition: none;
+    }
+}

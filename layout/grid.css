@@ -1,0 +1,311 @@
+
+/**
+ * @file grid.css
+ * @brief Reusable CSS Grid layout system.
+ *
+ * @purpose
+ * Provides responsive grid layouts for cards, galleries,
+ * dashboards, articles and general page content.
+ *
+ * @note
+ * All grid gaps use spacing tokens from utilities/spacing.css.
+ * Grid column counts and minimum widths are layout properties.
+ */
+
+
+/* =========================================
+   1. Base Grid
+========================================= */
+
+.grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   2. Grid Column Utilities
+========================================= */
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+
+/* =========================================
+   3. Grid Gap Utilities
+========================================= */
+
+.grid-gap-0 {
+    gap: var(--space-0);
+}
+
+.grid-gap-1 {
+    gap: var(--space-1);
+}
+
+.grid-gap-2 {
+    gap: var(--space-2);
+}
+
+.grid-gap-3 {
+    gap: var(--space-3);
+}
+
+.grid-gap-4 {
+    gap: var(--space-4);
+}
+
+.grid-gap-6 {
+    gap: var(--space-6);
+}
+
+.grid-gap-8 {
+    gap: var(--space-8);
+}
+
+.grid-gap-10 {
+    gap: var(--space-10);
+}
+
+.grid-gap-12 {
+    gap: var(--space-12);
+}
+
+
+/* Separate row and column gaps */
+
+.grid-row-gap-4 {
+    row-gap: var(--space-4);
+}
+
+.grid-row-gap-6 {
+    row-gap: var(--space-6);
+}
+
+.grid-row-gap-8 {
+    row-gap: var(--space-8);
+}
+
+.grid-column-gap-4 {
+    column-gap: var(--space-4);
+}
+
+.grid-column-gap-6 {
+    column-gap: var(--space-6);
+}
+
+.grid-column-gap-8 {
+    column-gap: var(--space-8);
+}
+
+
+/* =========================================
+   4. Auto-Fit Responsive Grid
+========================================= */
+
+.grid-auto-fit {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+    );
+}
+
+
+/* =========================================
+   5. Auto-Fill Responsive Grid
+========================================= */
+
+.grid-auto-fill {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 250px), 1fr)
+    );
+}
+
+
+/* =========================================
+   6. Common Layout Patterns
+========================================= */
+
+/* Two equal columns */
+
+.grid-2-equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Three equal columns */
+
+.grid-3-equal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Four equal columns */
+
+.grid-4-equal {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Main content with sidebar */
+
+.grid-sidebar {
+    grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+/* Sidebar with main content */
+
+.grid-sidebar-left {
+    grid-template-columns: 280px minmax(0, 1fr);
+}
+
+/* Main content with narrow sidebar */
+
+.grid-content-sidebar {
+    grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+}
+
+
+/* =========================================
+   7. Grid Item Utilities
+========================================= */
+
+.grid-col-span-2 {
+    grid-column: span 2;
+}
+
+.grid-col-span-3 {
+    grid-column: span 3;
+}
+
+.grid-col-full {
+    grid-column: 1 / -1;
+}
+
+.grid-row-span-2 {
+    grid-row: span 2;
+}
+
+.grid-row-span-3 {
+    grid-row: span 3;
+}
+
+
+/* =========================================
+   8. Grid Alignment
+========================================= */
+
+.grid-items-start {
+    align-items: start;
+}
+
+.grid-items-center {
+    align-items: center;
+}
+
+.grid-items-end {
+    align-items: end;
+}
+
+.grid-items-stretch {
+    align-items: stretch;
+}
+
+.grid-content-start {
+    justify-content: start;
+}
+
+.grid-content-center {
+    justify-content: center;
+}
+
+.grid-content-end {
+    justify-content: end;
+}
+
+.grid-content-between {
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   9. Responsive Grid
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .grid-cols-6,
+    .grid-cols-5,
+    .grid-cols-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-sidebar,
+    .grid-sidebar-left {
+        grid-template-columns: minmax(0, 1fr) 240px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .grid-cols-6,
+    .grid-cols-5,
+    .grid-cols-4,
+    .grid-cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-sidebar,
+    .grid-sidebar-left,
+    .grid-content-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid-col-span-3 {
+        grid-column: span 2;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .grid-cols-6,
+    .grid-cols-5,
+    .grid-cols-4,
+    .grid-cols-3,
+    .grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid-col-span-2,
+    .grid-col-span-3 {
+        grid-column: auto;
+    }
+
+    .grid-gap-8,
+    .grid-gap-10,
+    .grid-gap-12 {
+        gap: var(--space-4);
+    }
+}

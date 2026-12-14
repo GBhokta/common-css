@@ -1,0 +1,404 @@
+
+/*
+ * @file navbar.css
+ * @brief Main navigation bar layout.
+ *
+ * @purpose
+ * Defines navbar positioning, structure, alignment
+ * and responsive layout.
+ *
+ * @note
+ * Navigation links, dropdowns and menu interactions
+ * are handled by navigation.css.
+ */
+
+
+/* =========================================
+   1. Navbar Wrapper
+========================================= */
+/*
+ * Root navigation bar.
+ *
+ * Example:
+ *
+ * ---------------------------------------------------
+ * Logo     Home About History Contact     Login
+ * ---------------------------------------------------
+ *
+ * Wraps the entire navbar component.
+ */
+.navbar {
+    position: relative;
+    z-index: var(--z-navigation);
+
+    width: 100%;
+    min-width: 0;
+
+    background-color: var(--brand-primary-dark);
+    color: var(--color-text-light);
+}
+
+
+/*
+ * Makes the navbar stick to the top while scrolling.
+ *
+ * Example:
+ *
+ * Scroll ↓
+ *
+ * Navbar remains visible at top of screen.
+ *
+ * Common for:
+ * - Documentation sites
+ * - Dashboards
+ * - Community websites
+ */
+.navbar-sticky {
+    position: sticky;
+    top: 0;
+}
+
+
+/*
+ * Permanently fixes navbar to viewport.
+ *
+ * Example:
+ *
+ * Always visible even if page scrolls.
+ *
+ * Common for:
+ * - Admin panels
+ * - Applications
+ */
+.navbar-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+/*
+ * Main content container inside navbar.
+ *
+ * Example:
+ *
+ * [Logo]                  [Navigation] [Actions]
+ *
+ * Controls overall alignment.
+ */
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 56px;
+
+    gap: var(--space-4);
+}
+
+
+/*
+ * Organization or application branding.
+ *
+ * Example:
+ *
+ * [Logo] Assam Bhakta Kutumb Sabha
+ *
+ * Usually links to homepage.
+ */
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    flex-shrink: 0;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+/*
+ * Brand logo image.
+ *
+ * Example:
+ *
+ * Community logo
+ * Company logo
+ * Product logo
+ */
+.navbar-brand img {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    object-fit: contain;
+}
+
+/*
+ * Text portion of the brand.
+ *
+ * Example:
+ *
+ * Assam Bhakta Kutumb Sabha
+ * My Application
+ */
+.navbar-brand-text {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+
+    white-space: nowrap;
+}
+
+
+/*
+ * Main navbar content area.
+ *
+ * Usually contains:
+ * - navigation menu
+ * - search
+ * - action buttons
+ */
+.navbar-content {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+}
+
+
+/*
+ * Navigation links section.
+ *
+ * Example:
+ *
+ * Home | History | Identity | Gallery
+ */
+.navbar-navigation {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+}
+
+
+/*
+ * Right-side actions.
+ *
+ * Example:
+ *
+ * [Search] [Login]
+ * [Profile]
+ * [Donate]
+ */
+.navbar-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--space-3);
+
+    flex-shrink: 0;
+}
+
+
+/*
+ * Individual action button.
+ *
+ * Examples:
+ *
+ * [Login]
+ * [Register]
+ * [Donate]
+ * [Dashboard]
+ */
+.navbar-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-2);
+
+    min-height: 36px;
+    padding-inline: var(--space-3);
+
+    background: transparent;
+
+    border: 1px solid var(--brand-secondary);
+    border-radius: var(--radius-button);
+
+    color: var(--color-text-light);
+
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.navbar-action:hover {
+    background-color: var(--brand-secondary);
+    color: var(--brand-primary-dark);
+}
+
+.navbar-action:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/*
+ * Vertical separator between groups.
+ *
+ * Example:
+ *
+ * Home About | Login
+ *
+ * Used to create visual grouping.
+ */
+.navbar-divider {
+    width: 1px;
+    height: 24px;
+
+    background-color: var(--color-border);
+
+    flex-shrink: 0;
+}
+
+
+/*
+ * Light-theme navbar.
+ *
+ * Example:
+ *
+ * White background with dark text.
+ *
+ * Common inside content-heavy websites.
+ */
+.navbar-light {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+/*
+ * Transparent navbar.
+ *
+ * Example:
+ *
+ * Hero Banner
+ * ───────────
+ * Navbar appears over image/video.
+ */
+.navbar-transparent {
+    background-color: transparent;
+}
+
+/*
+ * Adds elevation to navbar.
+ *
+ * Example:
+ *
+ * Shadow below navbar to separate
+ * it from page content.
+ */
+.navbar-elevated {
+    box-shadow: var(--shadow-navigation);
+}
+
+
+/*
+ * Centers navigation links.
+ *
+ * Example:
+ *
+ *      Home About History Contact
+ *
+ * Common for marketing websites.
+ */
+.navbar-centered .navbar-navigation {
+    justify-content: center;
+}
+
+/*
+ * Aligns navigation links to right.
+ *
+ * Example:
+ *
+ *                      Home About Contact
+ *
+ * Common in dashboards.
+ */
+.navbar-end .navbar-navigation {
+    justify-content: flex-end;
+}
+
+
+/* =========================================
+   11. Responsive Design
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar-container {
+        min-height: 52px;
+    }
+
+    .navbar-brand img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .navbar-actions {
+        gap: var(--space-2);
+    }
+
+    .navbar-action {
+        min-height: 34px;
+        padding-inline: var(--space-2);
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar-container {
+        gap: var(--space-2);
+    }
+
+    .navbar-brand-text {
+        font-size: var(--text-xs);
+    }
+
+    .navbar-actions {
+        gap: var(--space-1);
+    }
+
+    .navbar-action-text {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   12. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar-action {
+        transition: none;
+    }
+}

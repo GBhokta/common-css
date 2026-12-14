@@ -1,0 +1,444 @@
+/**
+ * @file tooltip.css
+ * @brief Reusable tooltip component.
+ *
+ * ============================================================================
+ * WHAT IS A TOOLTIP?
+ * ============================================================================
+ *
+ * A tooltip is a small floating message that provides additional information
+ * about an element without permanently occupying screen space.
+ *
+ * Tooltips typically appear when:
+ * - A user hovers over an element with a mouse.
+ * - A user focuses an element using the keyboard.
+ * - The application explicitly enables the tooltip.
+ *
+ * Tooltips are intended for:
+ * - Explanations
+ * - Hints
+ * - Labels for icons
+ * - Additional contextual information
+ *
+ * Tooltips should NOT:
+ * - Contain critical information required to use the page.
+ * - Replace visible labels on important actions.
+ * - Contain large amounts of text.
+ *
+ * ============================================================================
+ * COMMON EXAMPLES
+ * ============================================================================
+ *
+ * Example 1: Save Button
+ *
+ * HTML:
+ *
+ * <div class="tooltip tooltip-top">
+ *     <button>💾</button>
+ *     <div class="tooltip-content">
+ *         Save Changes
+ *     </div>
+ * </div>
+ *
+ *
+ * Example 2: Delete Button
+ *
+ * Tooltip:
+ * "Permanently removes this record."
+ *
+ *
+ * Example 3: Information Icon
+ *
+ * Tooltip:
+ * "This profile is visible only to registered members."
+ *
+ *
+ * Example 4: Form Assistance
+ *
+ * Password field tooltip:
+ * "Must contain at least 8 characters."
+ *
+ *
+ * Example 5: Dashboard Metrics
+ *
+ * Tooltip:
+ * "Number of active members this month."
+ *
+ *
+ * ============================================================================
+ * POSITIONING OPTIONS
+ * ============================================================================
+ *
+ * tooltip-top
+ *
+ *        [ Tooltip ]
+ *             ▲
+ *             │
+ *         [ Button ]
+ *
+ *
+ * tooltip-bottom
+ *
+ *         [ Button ]
+ *             │
+ *             ▼
+ *        [ Tooltip ]
+ *
+ *
+ * tooltip-left
+ *
+ * [Tooltip] ← [Button]
+ *
+ *
+ * tooltip-right
+ *
+ * [Button] → [Tooltip]
+ *
+ *
+ * ============================================================================
+ * COLOR VARIANTS
+ * ============================================================================
+ *
+ * tooltip-primary
+ * - Uses brand colors.
+ * - Recommended for application actions.
+ *
+ * tooltip-light
+ * - Uses light backgrounds.
+ * - Useful on dark interfaces.
+ *
+ *
+ * ============================================================================
+ * SIZE VARIANTS
+ * ============================================================================
+ *
+ * tooltip-sm
+ * - Short messages.
+ * - Icon labels.
+ *
+ * Examples:
+ * "Edit"
+ * "View"
+ * "Copy"
+ *
+ *
+ * tooltip-lg
+ * - Longer descriptions.
+ * - Multi-line explanatory content.
+ *
+ * Example:
+ * "Only committee members can modify this information."
+ *
+ *
+ * ============================================================================
+ * ACCESSIBILITY GUIDELINES
+ * ============================================================================
+ *
+ * ✓ Keyboard accessible through focus.
+ * ✓ Supports reduced-motion preferences.
+ * ✓ Compatible with screen-reader techniques.
+ *
+ * Recommendations:
+ * - Connect triggers using aria-describedby.
+ * - Ensure tooltip text remains concise.
+ * - Avoid relying solely on hover interactions.
+ *
+ *
+ * ============================================================================
+ * REACT INTEGRATION
+ * ============================================================================
+ *
+ * React is responsible for:
+ *
+ * - Showing and hiding tooltips.
+ * - Managing focus behaviour.
+ * - Keyboard support.
+ * - Escape-key handling.
+ * - Screen-reader attributes.
+ *
+ * This stylesheet only controls appearance and animation.
+ *
+ * ============================================================================
+ * DESIGN TOKENS USED
+ * ============================================================================
+ *
+ * Colors:
+ * - --color-text-primary
+ * - --color-text-inverse
+ * - --brand-primary
+ *
+ * Typography:
+ * - --font-body
+ * - --text-xs
+ * - --text-sm
+ *
+ * Spacing:
+ * - --space-1
+ * - --space-2
+ * - --space-3
+ * - --space-4
+ *
+ * Radius:
+ * - --radius-sm
+ *
+ * Shadows:
+ * - --shadow-sm
+ *
+ * Z-index:
+ * - --z-tooltip
+ *
+ * ============================================================================
+ */
+
+/* =========================================
+   1. Tooltip Container
+========================================= */
+
+.tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* =========================================
+   2. Tooltip Content
+========================================= */
+
+.tooltip-content {
+    position: absolute;
+    z-index: var(--z-tooltip);
+
+    width: max-content;
+    max-width: 240px;
+
+    padding: var(--space-2) var(--space-3);
+
+    background: var(--color-text-primary);
+    color: var(--color-text-inverse);
+
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
+
+    text-align: center;
+    white-space: normal;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* =========================================
+   3. Visibility States
+========================================= */
+
+.tooltip:hover .tooltip-content,
+.tooltip:focus-within .tooltip-content,
+.tooltip.is-visible .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   4. Tooltip Positions
+========================================= */
+
+/* Top */
+
+.tooltip-top .tooltip-content {
+    bottom: calc(100% + var(--space-2));
+    left: 50%;
+
+    transform: translate(-50%, var(--space-1));
+}
+
+.tooltip-top:hover .tooltip-content,
+.tooltip-top:focus-within .tooltip-content,
+.tooltip-top.is-visible .tooltip-content {
+    transform: translate(-50%, 0);
+}
+
+
+/* Bottom */
+
+.tooltip-bottom .tooltip-content {
+    top: calc(100% + var(--space-2));
+    left: 50%;
+
+    transform: translate(-50%, calc(-1 * var(--space-1)));
+}
+
+.tooltip-bottom:hover .tooltip-content,
+.tooltip-bottom:focus-within .tooltip-content,
+.tooltip-bottom.is-visible .tooltip-content {
+    transform: translate(-50%, 0);
+}
+
+
+/* Left */
+
+.tooltip-left .tooltip-content {
+    top: 50%;
+    right: calc(100% + var(--space-2));
+
+    transform: translate(var(--space-1), -50%);
+}
+
+.tooltip-left:hover .tooltip-content,
+.tooltip-left:focus-within .tooltip-content,
+.tooltip-left.is-visible .tooltip-content {
+    transform: translate(0, -50%);
+}
+
+
+/* Right */
+
+.tooltip-right .tooltip-content {
+    top: 50%;
+    left: calc(100% + var(--space-2));
+
+    transform: translate(calc(-1 * var(--space-1)), -50%);
+}
+
+.tooltip-right:hover .tooltip-content,
+.tooltip-right:focus-within .tooltip-content,
+.tooltip-right.is-visible .tooltip-content {
+    transform: translate(0, -50%);
+}
+
+
+/* =========================================
+   5. Tooltip Arrow
+========================================= */
+
+.tooltip-content::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: inherit;
+
+    transform: rotate(45deg);
+}
+
+
+/* Top Arrow */
+
+.tooltip-top .tooltip-content::after {
+    bottom: -4px;
+    left: calc(50% - 4px);
+}
+
+
+/* Bottom Arrow */
+
+.tooltip-bottom .tooltip-content::after {
+    top: -4px;
+    left: calc(50% - 4px);
+}
+
+
+/* Left Arrow */
+
+.tooltip-left .tooltip-content::after {
+    top: calc(50% - 4px);
+    right: -4px;
+}
+
+
+/* Right Arrow */
+
+.tooltip-right .tooltip-content::after {
+    top: calc(50% - 4px);
+    left: -4px;
+}
+
+
+/* =========================================
+   6. Tooltip Sizes
+========================================= */
+
+.tooltip-sm .tooltip-content {
+    max-width: 160px;
+    padding: var(--space-1) var(--space-2);
+}
+
+.tooltip-lg .tooltip-content {
+    max-width: 320px;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+
+/* =========================================
+   7. Tooltip Color Variants
+========================================= */
+
+.tooltip-primary .tooltip-content {
+    background: var(--brand-primary);
+    color: var(--color-text-light);
+}
+
+.tooltip-light .tooltip-content {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+
+/* =========================================
+   8. Tooltip Without Arrow
+========================================= */
+
+.tooltip-no-arrow .tooltip-content::after {
+    display: none;
+}
+
+
+/* =========================================
+   9. Interactive Tooltip
+========================================= */
+
+.tooltip-interactive .tooltip-content {
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   10. Responsive Design
+========================================= */
+
+@media (max-width: 480px) {
+
+    .tooltip-content {
+        max-width: min(220px, 80vw);
+    }
+}
+
+
+/* =========================================
+   11. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tooltip-content {
+        transition: none;
+    }
+}

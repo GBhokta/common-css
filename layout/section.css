@@ -1,0 +1,162 @@
+
+/*
+ * File: section.css
+ *
+ * @brief Reusable section layout primitives.
+ * @purpose Provide consistent structure and vertical spacing for page sections.
+ * @note All spacing and colours must come from central design tokens.
+ */
+
+
+/* ==========================================================================
+   1. BASE SECTION
+   ========================================================================== */
+
+/**
+ * @brief Standard content section.
+ * @purpose Establish a consistent vertical layout boundary.
+ */
+
+.section {
+    position: relative;                       /* Establish positioning context */
+    width: 100%;                               /* Occupy available width */
+    padding-block: var(--section-spacing-md);  /* Standard vertical spacing */
+}
+
+
+/* ==========================================================================
+   2. SECTION SIZE VARIANTS
+   ========================================================================== */
+
+.section-sm {
+    padding-block: var(--section-spacing-sm);  /* Compact section spacing */
+}
+
+.section-lg {
+    padding-block: var(--section-spacing-lg);  /* Spacious section spacing */
+}
+
+.section-none {
+    padding-block: var(--space-0);             /* Remove vertical spacing */
+}
+
+
+/* ==========================================================================
+   3. SECTION CONTENT
+   ========================================================================== */
+
+/**
+ * @brief Controls the inner content of a section.
+ * @purpose Separate section backgrounds and boundaries from content width.
+ */
+
+.section-content {
+    width: 100%;                               /* Use available width */
+    min-width: 0;                              /* Prevent content overflow */
+}
+
+
+/* ==========================================================================
+   4. SECTION HEADER
+   ========================================================================== */
+
+/**
+ * @brief Layout for section heading and optional description.
+ */
+
+.section-header {
+    display: flex;                             /* Enable flexible alignment */
+    flex-direction: column;                    /* Stack heading and description */
+    gap: var(--space-2);                       /* Consistent vertical spacing */
+    margin-bottom: var(--space-8);             /* Separate header from content */
+}
+
+.section-title {
+    margin: 0;                                 /* Remove default heading margin */
+}
+
+.section-description {
+    max-width: 65ch;                           /* Maintain readable line length */
+    margin: 0;                                 /* Remove default paragraph margin */
+}
+
+
+/* ==========================================================================
+   5. SECTION HEADER ALIGNMENT
+   ========================================================================== */
+
+.section-header-center {
+    align-items: center;                       /* Centre header children */
+    text-align: center;                        /* Centre text */
+}
+
+.section-header-left {
+    align-items: flex-start;                   /* Align header to the start */
+    text-align: start;                         /* Respect text direction */
+}
+
+
+/* ==========================================================================
+   6. SECTION HEADER WITH ACTION
+   ========================================================================== */
+
+/**
+ * @brief Places section heading and action controls in one row.
+ * @purpose Useful for headings accompanied by buttons or links.
+ */
+
+.section-header-between {
+    display: flex;                             /* Enable horizontal layout */
+    align-items: center;                       /* Vertically align children */
+    justify-content: space-between;            /* Separate heading and action */
+    flex-wrap: wrap;                           /* Allow wrapping on smaller screens */
+    gap: var(--space-4);                       /* Maintain spacing when wrapped */
+    margin-bottom: var(--space-8);             /* Separate header from content */
+}
+
+
+/* ==========================================================================
+   7. SECTION DIVIDER
+   ========================================================================== */
+
+.section-divider {
+    border: 0;                                 /* Remove browser default border */
+    border-top: 1px solid var(--color-border); /* Use central border colour */
+    margin-block: var(--space-8);              /* Add vertical separation */
+}
+
+
+/* ==========================================================================
+   8. SECTION BACKGROUND VARIANTS
+   ========================================================================== */
+
+/**
+ * @note These classes use semantic colour tokens.
+ *       Projects can override those tokens without modifying this file.
+ */
+
+.section-surface {
+    background-color: var(--color-surface);    /* Standard surface */
+}
+
+.section-surface-alt {
+    background-color: var(--color-surface-alt); /* Alternate surface */
+}
+
+.section-surface-dark {
+    background-color: var(--color-surface-dark); /* Dark surface */
+    color: var(--color-text-on-dark);           /* Text suitable for dark surface */
+}
+
+
+/* ==========================================================================
+   9. RESPONSIVE BEHAVIOUR
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+    .section-header-between {
+        align-items: flex-start;               /* Align wrapped content to start */
+        flex-direction: column;                /* Stack heading and action */
+    }
+}

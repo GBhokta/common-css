@@ -1,0 +1,178 @@
+/*
+ * File: containers.css
+ *
+ * @brief Reusable container and section layout system.
+ * @purpose Control content width, alignment, and responsive spacing.
+ * @note Independent of page-specific styling.
+ */
+
+/* ========================================================================== */
+/* 1. CONTAINER DESIGN TOKENS                                                 */
+/* ========================================================================== */
+
+:root {
+
+    /* ---------------------------------------------------------------------- */
+    /* Maximum content widths                                                 */
+    /* Used to control how wide content can grow on large screens             */
+    /* ---------------------------------------------------------------------- */
+
+    --container-xs: 480px;   /* Compact content (dialogs, forms) */
+    --container-sm: 640px;   /* Small sections and cards */
+    --container-md: 768px;   /* Articles and readable content */
+    --container-lg: 1024px;  /* Standard desktop content */
+    --container-xl: 1200px;  /* Main website content width */
+    --container-2xl: 1400px; /* Wider layouts */
+    --container-3xl: 1600px; /* Dashboards and data-heavy layouts */
+
+    /* ---------------------------------------------------------------------- */
+    /* Horizontal page spacing                                                */
+    /* Prevents content touching screen edges                                 */
+    /* ---------------------------------------------------------------------- */
+
+    --container-padding: var(--space-4);    /* 16px mobile spacing */
+    --container-padding-lg: var(--space-8); /* 32px desktop spacing */
+}
+
+/* ========================================================================== */
+/* 2. BASE CONTAINER                                                          */
+/* ========================================================================== */
+
+/*
+ * Standard responsive container.
+ * Most pages should use this class.
+ */
+
+.container {
+    width: 100%;                                 /* Fill available width */
+    max-width: var(--container-xl);              /* Prevent excessive width */
+    margin-inline: auto;                         /* Center horizontally */
+    padding-inline: var(--container-padding);    /* Left and right spacing */
+}
+
+/* ========================================================================== */
+/* 3. WIDTH VARIANTS                                                          */
+/* ========================================================================== */
+
+/* Extra-small content width */
+
+.container-xs {
+    max-width: var(--container-xs);
+}
+
+/* Small content width */
+
+.container-sm {
+    max-width: var(--container-sm);
+}
+
+/* Medium content width */
+
+.container-md {
+    max-width: var(--container-md);
+}
+
+/* Large content width */
+
+.container-lg {
+    max-width: var(--container-lg);
+}
+
+/* Extra-large content width */
+
+.container-xl {
+    max-width: var(--container-xl);
+}
+
+/* Wide layouts */
+
+.container-2xl {
+    max-width: var(--container-2xl);
+}
+
+/* Very wide layouts such as dashboards */
+
+.container-3xl {
+    max-width: var(--container-3xl);
+}
+
+/* ========================================================================== */
+/* 4. SPECIAL CONTAINERS                                                      */
+/* ========================================================================== */
+
+/*
+ * Reading-friendly container.
+ * Keeps line lengths comfortable for long text.
+ */
+
+.container-readable {
+    max-width: 70ch; /* Approximately 70 characters per line */
+}
+
+/*
+ * Full-width container.
+ * Removes all width restrictions.
+ */
+
+.container-fluid {
+    width: 100%;
+    max-width: none;
+}
+
+/* ========================================================================== */
+/* 5. SECTION SPACING UTILITIES                                               */
+/* ========================================================================== */
+
+/*
+ * Compact sections.
+ * Useful when content requires less vertical spacing.
+ */
+
+.section-sm {
+    padding-block: var(--section-spacing-sm);
+}
+
+/*
+ * Default section spacing.
+ * Recommended for most page sections.
+ */
+
+.section {
+    padding-block: var(--section-spacing-md);
+}
+
+/*
+ * Spacious sections.
+ * Useful for hero areas and major content blocks.
+ */
+
+.section-lg {
+    padding-block: var(--section-spacing-lg);
+}
+
+/* ========================================================================== */
+/* 6. SECTION INNER                                                           */
+/* ========================================================================== */
+
+/*
+ * Inner wrapper for section content.
+ * Allows future extension without changing page structure.
+ */
+
+.section-inner {
+    width: 100%;
+    margin-inline: auto;
+}
+
+/* ========================================================================== */
+/* 7. RESPONSIVE ADJUSTMENTS                                                  */
+/* ========================================================================== */
+
+@media (min-width: 768px) {
+
+    .container {
+        padding-inline: var(--container-padding-lg);
+        /* Increase horizontal breathing room on larger screens */
+    }
+
+}

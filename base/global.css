@@ -1,0 +1,172 @@
+
+/*
+ * File: global.css
+ *
+ * @brief Global application styles.
+ * @purpose Define shared defaults used throughout the application.
+ * @note This file should remain independent of any specific project.
+ */
+
+
+/* ==========================================================================
+   1. DOCUMENT
+   ========================================================================== */
+
+/* Establish the default document background and scrolling behaviour */
+html {
+    background-color: var(--color-background); /* Main document background */
+    scroll-behavior: smooth;                    /* Smooth anchor navigation */
+}
+
+
+/* ==========================================================================
+   2. BODY
+   ========================================================================== */
+
+/* Define the default application appearance */
+body {
+    min-height: 100vh;                          /* Ensure full viewport height */
+    background-color: var(--color-background); /* Application background */
+    color: var(--color-text-primary);           /* Default text colour */
+    overflow-x: clip;                           /* Prevent horizontal overflow without creating a scroll container */
+}
+
+
+/* ==========================================================================
+   3. TEXT SELECTION
+   ========================================================================== */
+
+/* Customise the appearance of selected text */
+::selection {
+    background-color: var(--color-selection-bg); /* Selection background */
+    color: var(--color-selection-text);          /* Selected text colour */
+}
+
+
+/* ==========================================================================
+   4. LINKS
+   ========================================================================== */
+
+/* Define default hyperlink behaviour */
+a {
+    color: var(--color-link);                   /* Default link colour */
+    text-decoration: none;                      /* Remove default underline */
+    transition: color 0.2s ease;                /* Smooth colour transition */
+}
+
+/* Define hyperlink hover behaviour */
+a:hover {
+    color: var(--color-link-hover);             /* Hover colour */
+}
+
+/* Provide keyboard focus visibility */
+a:focus-visible {
+    outline: 2px solid var(--color-focus);      /* Visible keyboard focus */
+    outline-offset: 3px;                         /* Separate outline from link */
+}
+
+
+/* ==========================================================================
+   5. MEDIA ELEMENTS
+   ========================================================================== */
+
+/* Maintain responsive media behaviour */
+img,
+picture,
+video,
+canvas,
+svg {
+    max-width: 100%;                             /* Prevent horizontal overflow */
+}
+
+/* Preserve intrinsic image proportions */
+img,
+video {
+    height: auto;                                /* Maintain aspect ratio */
+}
+
+
+/* ==========================================================================
+   6. HORIZONTAL RULE
+   ========================================================================== */
+
+/* Standardise horizontal separators */
+hr {
+    border: 0;                                   /* Remove browser default border */
+    border-top: 1px solid var(--color-border);   /* Apply design-system border */
+    margin-block: 1.5rem;                        /* Vertical separation */
+}
+
+
+/* ==========================================================================
+   7. FORM ELEMENTS
+   ========================================================================== */
+
+/* Maintain consistent text colour in form controls */
+input,
+textarea,
+select,
+button {
+    color: var(--color-text-primary);           /* Default control text colour */
+}
+
+/* Prevent textareas from overflowing their containers */
+textarea {
+    resize: vertical;                            /* Allow vertical resizing */
+}
+
+/* Maintain consistent placeholder styling */
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);             /* Placeholder text colour */
+    opacity: 1;                                  /* Consistent browser rendering */
+}
+
+
+/* ==========================================================================
+   8. DISABLED ELEMENTS
+   ========================================================================== */
+
+/* Provide visual feedback for unavailable controls */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;                         /* Indicate unavailable interaction */
+    opacity: 0.6;                                /* Reduce visual emphasis */
+}
+
+
+/* ==========================================================================
+   9. INTERACTIVE ELEMENTS
+   ========================================================================== */
+
+/* Provide a consistent keyboard focus indicator */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-focus);      /* Keyboard focus indicator */
+    outline-offset: 2px;                         /* Separate outline from element */
+}
+
+
+/* ==========================================================================
+   10. MOTION PREFERENCES
+   ========================================================================== */
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;                   /* Disable smooth scrolling */
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;   /* Minimise animation duration */
+        animation-iteration-count: 1 !important; /* Prevent repeated animations */
+        transition-duration: 0.01ms !important;  /* Minimise transitions */
+    }
+}

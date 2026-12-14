@@ -1,0 +1,182 @@
+/*
+ * Project: Reusable CSS Design System
+ * File: colors.css
+ *
+ * @brief Centralized colour design tokens.
+ * @purpose Maintain consistent colours across the application.
+ * @note Components should reference these variables instead of
+ *       defining their own hardcoded colours.
+ */
+
+:root {
+
+    /* ============================================
+       1. BRAND COLOURS
+       Main identity and brand palette
+    ============================================ */
+
+    --brand-primary: #24483b;          /* Main brand colour */
+    --brand-primary-dark: #173a30;     /* Darker brand colour */
+    --brand-primary-light: #315644;    /* Lighter brand colour */
+    --brand-primary-soft: #e8efea;     /* Soft brand background */
+
+    --brand-secondary: #bd9b5d;        /* Secondary brand colour */
+    --brand-secondary-dark: #a77e3d;   /* Dark secondary colour */
+    --brand-secondary-light: #e5c58f;  /* Light secondary colour */
+    --brand-secondary-soft: #f5eddd;   /* Soft secondary background */
+
+    --brand-accent: #c69a59;           /* Accent colour */
+    --brand-earth: #b18a4b;            /* Earthy cultural accent */
+
+
+    /* ============================================
+       2. BACKGROUND COLOURS
+       Page, section and component backgrounds
+    ============================================ */
+
+    --color-background: #fbfaf6;       /* Main application background */
+    --color-surface: #fffefa;           /* Cards and panels */
+    --color-surface-alt: #f6f3eb;       /* Alternate section background */
+    --color-surface-soft: #f0eee5;      /* Soft highlighted background */
+    --color-surface-dark: #173a30;      /* Dark sections and footer */
+
+    --color-overlay-background: #ffffff; /* Modal and popup surfaces */
+
+
+    /* ============================================
+       3. TEXT COLOURS
+       Text hierarchy and readability
+    ============================================ */
+
+    --color-text-primary: #242b25;     /* Main headings and body text */
+    --color-text-secondary: #68776d;   /* Supporting text */
+    --color-text-muted: #879188;       /* Captions and subtle information */
+    --color-text-light: #ffffff;       /* Text on dark backgrounds */
+    --color-text-on-dark: #ffffff;     /* Text on dark sections */
+    --color-text-disabled: #a0a7a1;   /* Disabled text */
+
+
+    /* ============================================
+       4. BORDER COLOURS
+       Dividers, outlines and component borders
+    ============================================ */
+
+    --color-border: #e7e2d7;           /* Standard borders */
+    --color-border-soft: #ecebe5;      /* Subtle borders */
+    --color-border-strong: #d8c39f;    /* Emphasised borders */
+    --color-border-dark: #c8c4b9;     /* Strong neutral borders */
+
+
+    /* ============================================
+       5. INTERACTIVE COLOURS
+       Links, buttons and focus states
+    ============================================ */
+
+    --color-link: var(--brand-primary);           /* Default links */
+    --color-link-hover: var(--brand-secondary-dark); /* Hovered links */
+
+    --color-focus: var(--brand-secondary);        /* Keyboard focus indicator */
+
+    --color-selection-bg: var(--brand-primary);   /* Selected text background */
+    --color-selection-text: #ffffff;              /* Selected text colour */
+
+    --color-interactive: var(--brand-primary);    /* Interactive elements */
+    --color-interactive-hover: var(--brand-primary-dark);
+    --color-interactive-active: var(--brand-primary-dark);
+    --color-interactive-disabled: #a0a7a1;
+
+
+    /* ============================================
+       6. STATUS COLOURS
+       Success, warning, danger and information
+    ============================================ */
+
+    --color-success: #416a4a;          /* Success messages */
+    --color-success-bg: #eaf3eb;       /* Success background */
+    --color-success-border: #b9d2bd;   /* Success border */
+
+    --color-warning: #b18a4b;          /* Warning messages */
+    --color-warning-bg: #faf2df;       /* Warning background */
+    --color-warning-border: #e8d4a7;   /* Warning border */
+
+    --color-danger: #a23e2e;           /* Error and danger messages */
+    --color-danger-bg: #f9eae7;        /* Error background */
+    --color-danger-border: #e7bdb5;   /* Error border */
+
+    --color-info: #52665a;             /* Information messages */
+    --color-info-bg: #eaf0ed;          /* Information background */
+    --color-info-border: #c5d4ca;      /* Information border */
+
+
+    /* ============================================
+       7. OVERLAY COLOURS
+       Modals, backdrops and image overlays
+    ============================================ */
+
+    --overlay-dark: rgb(20 43 32 / 80%);    /* Dark backdrop */
+    --overlay-medium: rgb(20 43 32 / 50%);  /* Medium backdrop */
+    --overlay-light: rgb(255 255 255 / 80%); /* Light overlay */
+    --overlay-brand: rgb(36 72 59 / 15%);   /* Brand overlay */
+
+
+    /* ============================================
+       8. NAVIGATION COLOURS
+       Header, navbar and dropdown menus
+    ============================================ */
+
+    --nav-background: var(--brand-primary-dark);
+    --nav-text: var(--color-text-light);
+    --nav-text-hover: var(--brand-secondary-light);
+    --nav-text-active: var(--brand-secondary-light);
+
+    --nav-border: var(--brand-secondary);
+
+    --nav-dropdown-background: var(--color-surface);
+    --nav-dropdown-text: var(--color-text-primary);
+    --nav-dropdown-hover: var(--color-surface-alt);
+    --nav-dropdown-border: var(--color-border);
+
+    --nav-mobile-divider: rgb(255 255 255 / 15%);
+    --nav-mobile-overlay: rgb(0 0 0 / 12%);
+    --nav-mobile-hover: rgb(255 255 255 / 8%);
+
+    --nav-toggle-border: rgb(255 255 255 / 30%);
+    --nav-focus: var(--color-focus);
+
+
+    /* ============================================
+       9. FORM COLOURS
+       Inputs, validation and form states
+    ============================================ */
+
+    --form-background: var(--color-surface);
+    --form-text: var(--color-text-primary);
+    --form-placeholder: var(--color-text-muted);
+    --form-border: var(--color-border);
+    --form-border-hover: var(--color-border-strong);
+    --form-border-focus: var(--color-focus);
+    --form-disabled-background: var(--color-surface-alt);
+
+
+    /* ============================================
+       10. TABLE COLOURS
+       Table headers, rows and separators
+    ============================================ */
+
+    --table-header-background: var(--color-surface-alt);
+    --table-header-text: var(--color-text-primary);
+
+    --table-row-background: var(--color-surface);
+    --table-row-hover: var(--color-surface-alt);
+    --table-row-border: var(--color-border);
+
+
+    /* ============================================
+       11. SHADOW COLOURS
+       Used by the shadows design tokens
+    ============================================ */
+
+    --shadow-color: rgb(32 48 34 / 8%);
+    --shadow-color-strong: rgb(32 48 34 / 15%);
+
+}

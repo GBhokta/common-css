@@ -1,0 +1,183 @@
+
+/*
+ * File: badges.css
+ *
+ * @brief Reusable badge and tag styles.
+ * @purpose Display categories, statuses, roles and small metadata labels.
+ */
+
+/* ========================================================================== */
+/* 1. BASE BADGE                                                              */
+/* ========================================================================== */
+
+.badge {
+    display: inline-flex; /* Allows badge content to align horizontally */
+    align-items: center; /* Vertically centres badge content */
+    justify-content: center; /* Horizontally centres badge content */
+    gap: 0.35rem; /* Adds spacing between icon and text */
+    padding: 0.3rem 0.7rem; /* Creates internal spacing */
+    border: 1px solid transparent; /* Keeps badge dimensions consistent */
+    border-radius: 999px; /* Creates a pill-shaped badge */
+    font-size: var(--text-xs); /* Keeps badge text compact */
+    font-weight: var(--font-semibold); /* Makes badge text prominent */
+    line-height: 1.4; /* Maintains readable text spacing */
+    white-space: nowrap; /* Prevents badge text from wrapping */
+}
+
+/* ========================================================================== */
+/* 2. BRAND BADGES                                                            */
+/* ========================================================================== */
+
+.badge-primary {
+    background-color: var(--brand-primary); /* Uses primary brand background */
+    color: var(--color-text-light); /* Provides contrast against the background */
+}
+
+.badge-secondary {
+    background-color: var(--brand-secondary); /* Uses heritage gold background */
+    color: var(--color-text-primary); /* Keeps text readable */
+}
+
+.badge-outline {
+    background-color: transparent; /* Keeps the badge background transparent */
+    border-color: var(--brand-primary); /* Uses primary brand border */
+    color: var(--brand-primary); /* Uses primary brand text */
+}
+
+.badge-light {
+    background-color: var(--color-surface-alt); /* Uses a subtle surface */
+    border-color: var(--color-border); /* Defines the badge boundary */
+    color: var(--color-text-secondary); /* Uses secondary text colour */
+}
+
+/* ========================================================================== */
+/* 3. STATUS BADGES                                                           */
+/* ========================================================================== */
+
+.badge-success {
+    background-color: var(--color-success); /* Indicates successful status */
+    color: var(--color-text-light); /* Provides readable contrast */
+}
+
+.badge-warning {
+    background-color: var(--color-warning); /* Indicates warning status */
+    color: var(--color-text-primary); /* Uses dark readable text */
+}
+
+.badge-danger {
+    background-color: var(--color-danger); /* Indicates an error or critical status */
+    color: var(--color-text-light); /* Provides readable contrast */
+}
+
+.badge-info {
+    background-color: var(--color-info); /* Indicates informational status */
+    color: var(--color-text-light); /* Provides readable contrast */
+}
+
+/* ========================================================================== */
+/* 4. SOFT STATUS BADGES                                                      */
+/* ========================================================================== */
+
+.badge-success-soft {
+    background-color: var(--color-surface-soft); /* Uses a soft background */
+    border-color: var(--color-success); /* Identifies successful status */
+    color: var(--color-success); /* Uses success text colour */
+}
+
+.badge-warning-soft {
+    background-color: var(--color-surface-soft); /* Uses a soft background */
+    border-color: var(--color-warning); /* Identifies warning status */
+    color: var(--color-text-primary); /* Keeps warning text readable */
+}
+
+.badge-danger-soft {
+    background-color: var(--color-surface-soft); /* Uses a soft background */
+    border-color: var(--color-danger); /* Identifies error status */
+    color: var(--color-danger); /* Uses danger text colour */
+}
+
+.badge-info-soft {
+    background-color: var(--color-surface-soft); /* Uses a soft background */
+    border-color: var(--color-info); /* Identifies informational status */
+    color: var(--color-info); /* Uses information text colour */
+}
+
+/* ========================================================================== */
+/* 5. BADGE SIZES                                                             */
+/* ========================================================================== */
+
+.badge-sm {
+    padding: 0.2rem 0.5rem; /* Reduces internal spacing */
+    font-size: 0.65rem; /* Uses smaller text */
+}
+
+.badge-lg {
+    padding: 0.4rem 0.9rem; /* Increases internal spacing */
+    font-size: var(--text-sm); /* Uses larger text */
+}
+
+/* ========================================================================== */
+/* 6. DOT INDICATOR                                                           */
+/* ========================================================================== */
+
+.badge-dot {
+    width: 0.45rem; /* Sets indicator width */
+    height: 0.45rem; /* Sets indicator height */
+    border-radius: 50%; /* Creates a circular indicator */
+    background-color: currentColor; /* Inherits the badge text colour */
+}
+
+/* ========================================================================== */
+/* 7. CATEGORY TAGS                                                           */
+/* ========================================================================== */
+
+.tag {
+    display: inline-flex; /* Allows tag content to align */
+    align-items: center; /* Vertically centres tag text */
+    padding: 0.35rem 0.75rem; /* Creates internal spacing */
+    border-radius: 6px; /* Slightly rounds tag corners */
+    background-color: var(--color-surface-alt); /* Uses alternate surface */
+    color: var(--color-text-secondary); /* Uses secondary text colour */
+    font-size: var(--text-xs); /* Keeps tags compact */
+    font-weight: var(--font-medium); /* Gives tags moderate emphasis */
+}
+
+/* ========================================================================== */
+/* 8. BADGE GROUP                                                             */
+/* ========================================================================== */
+
+.badge-group {
+    display: flex; /* Places badges in a row */
+    flex-wrap: wrap; /* Allows badges to move onto another line */
+    align-items: center; /* Vertically aligns badges */
+    gap: 0.5rem; /* Adds spacing between badges */
+}
+
+/* ========================================================================== */
+/* 9. INTERACTIVE BADGE                                                       */
+/* ========================================================================== */
+
+.badge-clickable {
+    cursor: pointer; /* Indicates that the badge is interactive */
+    transition: opacity 0.2s ease, transform 0.2s ease; /* Smooths interaction */
+}
+
+.badge-clickable:hover {
+    opacity: 0.85; /* Slightly reduces opacity on hover */
+    transform: translateY(-1px); /* Adds subtle movement */
+}
+
+.badge-clickable:focus-visible {
+    outline: 2px solid var(--color-focus); /* Highlights keyboard focus */
+    outline-offset: 3px; /* Separates focus outline from badge */
+}
+
+/* ========================================================================== */
+/* 10. RESPONSIVE DESIGN                                                      */
+/* ========================================================================== */
+
+@media (max-width: 520px) {
+    .badge-group {
+        gap: 0.4rem; /* Reduces spacing on smaller screens */
+    }
+}

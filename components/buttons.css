@@ -1,0 +1,317 @@
+/**
+ * @file buttons.css
+ * @brief Reusable button component styles.
+ *
+ * @purpose
+ * Provides consistent button styles across the application.
+ *
+ * @note
+ * Colors, spacing, radius, shadows and typography are
+ * consumed from the central design-system token files.
+ *
+ * Required imports:
+ * - base/colors.css
+ * - base/radius.css
+ * - base/shadows.css
+ * - base/typography.css
+ * - utilities/spacing.css
+ */
+
+/* =========================================
+   1. Base Button
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    padding: var(--button-padding-y) var(--button-padding-x);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
+
+    font-family: var(--body-font);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-normal);
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+/* Prevent unwanted button styling from browser defaults. */
+
+button.btn {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* =========================================
+   2. Button Sizes
+========================================= */
+
+.btn-sm {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+}
+
+.btn-md {
+    padding: var(--button-padding-y) var(--button-padding-x);
+    font-size: var(--text-sm);
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-base);
+}
+
+/* =========================================
+   3. Button Variants
+========================================= */
+
+/* Primary */
+
+.btn-primary {
+    color: var(--color-text-light);
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+    box-shadow: var(--shadow-button-hover);
+}
+
+/* Secondary */
+
+.btn-secondary {
+    color: var(--color-text-primary);
+    background-color: var(--brand-secondary);
+    border-color: var(--brand-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--brand-secondary-dark);
+    border-color: var(--brand-secondary-dark);
+}
+
+/* Outline */
+
+.btn-outline {
+    color: var(--brand-primary);
+    background-color: transparent;
+    border-color: var(--brand-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+    color: var(--color-text-light);
+    background-color: var(--brand-primary);
+}
+
+/* Ghost */
+
+.btn-ghost {
+    color: var(--brand-primary);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: var(--brand-primary-soft);
+}
+
+/* Danger */
+
+.btn-danger {
+    color: var(--color-text-light);
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger-dark);
+    border-color: var(--color-danger-dark);
+}
+
+/* Success */
+
+.btn-success {
+    color: var(--color-text-light);
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.btn-success:hover:not(:disabled) {
+    background-color: var(--color-success-dark);
+    border-color: var(--color-success-dark);
+}
+
+/* Link */
+
+.btn-link {
+    padding: 0;
+    color: var(--brand-primary);
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.btn-link:hover:not(:disabled) {
+    color: var(--brand-primary-dark);
+}
+
+/* =========================================
+   4. Button States
+========================================= */
+
+/* Active */
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* Focus */
+
+.btn:focus-visible {
+    outline: 2px solid var(--brand-secondary);
+    outline-offset: 3px;
+}
+
+/* Disabled */
+
+.btn:disabled,
+.btn-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* =========================================
+   5. Icon Buttons
+========================================= */
+
+.btn-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-button);
+}
+
+.btn-icon.btn-sm {
+    width: 2rem;
+    height: 2rem;
+}
+
+.btn-icon.btn-lg {
+    width: 3.25rem;
+    height: 3.25rem;
+}
+
+/* =========================================
+   6. Full Width Button
+========================================= */
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* =========================================
+   7. Loading State
+========================================= */
+
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn-spinner {
+    width: 1rem;
+    height: 1rem;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-full);
+
+    animation: btn-spin 700ms linear infinite;
+}
+
+@keyframes btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   8. Button Groups
+========================================= */
+
+.btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.btn-group-vertical {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+}
+
+/* =========================================
+   9. Responsive
+========================================= */
+
+@media (max-width: 640px) {
+    .btn-responsive {
+        width: 100%;
+    }
+
+    .btn-group-responsive {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group-responsive .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   10. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+
+    .btn-spinner {
+        animation-duration: 1.5s;
+    }
+}

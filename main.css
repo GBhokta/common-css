@@ -1,0 +1,111 @@
+/*
+ * File: main.css
+ *
+ * @brief Central entry point for the complete CSS design system.
+ *
+ * @purpose
+ * Imports all stylesheets in a predictable cascade order.
+ *
+ * @note
+ * Import this file once in the React application entry point,
+ * typically src/main.jsx.
+ */
+
+/* =========================================
+   1. BASE
+   Design tokens, reset and global defaults
+========================================= */
+
+@import "./base/colors.css";
+@import "./base/typography.css";
+@import "./base/radius.css";
+@import "./base/shadows.css";
+@import "./base/z-index.css";
+
+@import "./base/reset.css";
+@import "./base/global.css";
+
+
+/* =========================================
+   2. LAYOUT
+   Page structure and major layout regions
+========================================= */
+
+@import "./layout/containers.css";
+@import "./layout/grid.css";
+@import "./layout/section.css";
+
+@import "./layout/header.css";
+@import "./layout/navbar.css";
+@import "./layout/navigation.css";
+@import "./layout/sidebar.css";
+@import "./layout/footer.css";
+
+
+/* =========================================
+   3. COMPONENTS
+   Reusable UI components
+========================================= */
+
+@import "./components/buttons.css";
+@import "./components/cards.css";
+@import "./components/forms.css";
+
+@import "./components/badges.css";
+@import "./components/alert.css";
+@import "./components/accordion.css";
+@import "./components/tabs.css";
+
+@import "./components/table.css";
+@import "./components/modal.css";
+@import "./components/dropdown.css";
+@import "./components/tooltip.css";
+
+@import "./components/pagination.css";
+@import "./components/avatar.css";
+@import "./components/loader.css";
+
+
+/* =========================================
+   4. UTILITIES
+   Reusable helper classes
+========================================= */
+
+@import "./utilities/spacing.css";
+@import "./utilities/display.css";
+@import "./utilities/flex.css";
+@import "./utilities/positioning.css";
+@import "./utilities/sizing.css";
+@import "./utilities/visibility.css";
+
+
+/* =========================================
+   5. PAGE-SPECIFIC STYLES
+   Styles belonging to individual pages
+========================================= */
+
+@import "./pages/home.css";
+@import "./pages/history.css";
+@import "./pages/culture.css";
+@import "./pages/identity.css";
+@import "./pages/gallery.css";
+@import "./pages/contact.css";
+@import "./pages/dashboard.css";
+
+
+/* =========================================
+   6. ADMIN
+   Admin dashboard and management interface
+========================================= */
+
+/* ADMIN DESIGN SYSTEM */
+
+@import "./admin/admin.css";
+@import "./admin/admin-layout.css";
+@import "./admin/admin-sidebar.css";
+@import "./admin/admin-header.css";
+@import "./admin/admin-navigation.css";
+
+@import "./admin/dashboard.css";
+@import "./admin/dashboard-widgets.css";
+@import "./admin/dashboard-charts.css";

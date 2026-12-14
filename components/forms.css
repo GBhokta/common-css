@@ -1,0 +1,325 @@
+/**
+ * @file forms.css
+ * @brief Reusable form component styles.
+ *
+ * @purpose
+ * Provides consistent styling for form controls,
+ * labels, validation states and form layouts.
+ *
+ * @note
+ * Uses centralized design tokens for colors, spacing,
+ * typography, radius and shadows.
+ */
+
+/* =========================================
+   1. Form Layout
+========================================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+/* =========================================
+   2. Labels
+========================================= */
+
+.form-label {
+    display: inline-block;
+
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+}
+
+.form-required {
+    color: var(--color-danger);
+    margin-inline-start: var(--space-1);
+}
+
+.form-optional {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-normal);
+}
+
+/* =========================================
+   3. Base Input
+========================================= */
+
+.form-control {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--input-padding-y) var(--input-padding-x);
+
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+
+    font-family: var(--body-font);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.form-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.form-control:hover:not(:disabled) {
+    border-color: var(--brand-primary-light);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+/* =========================================
+   4. Textarea
+========================================= */
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =========================================
+   5. Select
+========================================= */
+
+select.form-control {
+    cursor: pointer;
+}
+
+select.form-control:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================
+   6. Checkbox and Radio
+========================================= */
+
+.form-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.form-check-input {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+
+    accent-color: var(--brand-primary);
+    cursor: pointer;
+}
+
+.form-check-label {
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.form-check-input:disabled,
+.form-check-input:disabled + .form-check-label {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* =========================================
+   7. Help Text
+========================================= */
+
+.form-help {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+}
+
+/* =========================================
+   8. Validation States
+========================================= */
+
+.form-control.is-invalid {
+    border-color: var(--color-danger);
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--color-danger);
+    box-shadow: var(--shadow-focus-danger);
+}
+
+.form-control.is-valid {
+    border-color: var(--color-success);
+}
+
+.form-control.is-valid:focus {
+    border-color: var(--color-success);
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: var(--text-xs);
+}
+
+.form-success {
+    color: var(--color-success);
+    font-size: var(--text-xs);
+}
+
+/* =========================================
+   9. Disabled and Readonly
+========================================= */
+
+.form-control:disabled,
+.form-control.is-disabled {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-disabled);
+
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.form-control:read-only {
+    background-color: var(--color-surface-alt);
+    cursor: default;
+}
+
+/* =========================================
+   10. Input Sizes
+========================================= */
+
+.form-control-sm {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+}
+
+.form-control-lg {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-base);
+}
+
+/* =========================================
+   11. Input with Prefix or Suffix
+========================================= */
+
+.input-group {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.input-group-prefix,
+.input-group-suffix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-inline: var(--space-3);
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-alt);
+
+    border: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+}
+
+.input-group-prefix {
+    border-inline-end: 0;
+    border-start-start-radius: var(--radius-input);
+    border-end-start-radius: var(--radius-input);
+}
+
+.input-group-suffix {
+    border-inline-start: 0;
+    border-start-end-radius: var(--radius-input);
+    border-end-end-radius: var(--radius-input);
+}
+
+.input-group-prefix + .form-control {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.form-control:has(+ .input-group-suffix) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+/* =========================================
+   12. Form Actions
+========================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+
+    margin-top: var(--space-4);
+}
+
+/* =========================================
+   13. Responsive
+========================================= */
+
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   14. Accessibility
+========================================= */
+
+.form-control:focus-visible,
+.form-check-input:focus-visible {
+    outline: 2px solid var(--brand-secondary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-control {
+        transition: none;
+    }
+}

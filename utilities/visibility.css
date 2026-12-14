@@ -1,0 +1,152 @@
+/**
+ * @file visibility.css
+ * @brief Reusable visibility utility classes.
+ *
+ * @purpose
+ * Provides framework-independent utilities for controlling
+ * element visibility, opacity, and visual accessibility.
+ *
+ * @note
+ * Use .d-none from display.css when an element should be
+ * removed from the layout.
+ */
+
+/* =========================================
+   VISIBILITY
+========================================= */
+
+.visible {
+    visibility: visible !important;
+}
+
+.invisible {
+    visibility: hidden !important;
+}
+
+.collapse {
+    visibility: collapse !important;
+}
+
+/* =========================================
+   OPACITY
+========================================= */
+
+.opacity-0 {
+    opacity: 0 !important;
+}
+
+.opacity-25 {
+    opacity: 0.25 !important;
+}
+
+.opacity-50 {
+    opacity: 0.5 !important;
+}
+
+.opacity-75 {
+    opacity: 0.75 !important;
+}
+
+.opacity-100 {
+    opacity: 1 !important;
+}
+
+/* =========================================
+   POINTER EVENTS
+========================================= */
+
+.pointer-events-none {
+    pointer-events: none !important;
+}
+
+.pointer-events-auto {
+    pointer-events: auto !important;
+}
+
+/* =========================================
+   SCREEN-READER UTILITIES
+========================================= */
+
+/**
+ * Visually hides content while keeping it available
+ * to screen readers.
+ *
+ * Useful for accessible labels and descriptions.
+ */
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/**
+ * Restores the element's normal visual presentation.
+ * Useful when an sr-only element should become visible
+ * at a particular interaction state.
+ */
+
+.not-sr-only {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+}
+
+/* =========================================
+   RESPONSIVE VISIBILITY
+========================================= */
+
+@media (max-width: 640px) {
+    .visible-sm {
+        visibility: visible !important;
+    }
+
+    .invisible-sm {
+        visibility: hidden !important;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .visible-md {
+        visibility: visible !important;
+    }
+
+    .invisible-md {
+        visibility: hidden !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .visible-lg {
+        visibility: visible !important;
+    }
+
+    .invisible-lg {
+        visibility: hidden !important;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .opacity-0,
+    .opacity-25,
+    .opacity-50,
+    .opacity-75,
+    .opacity-100 {
+        transition: none !important;
+    }
+}

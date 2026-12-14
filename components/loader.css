@@ -1,0 +1,288 @@
+/**
+ * @file loader.css
+ * @brief Reusable loading indicator component styles.
+ *
+ * @purpose
+ * Provides visual feedback while content or an operation is loading.
+ * Includes spinner, dots, progress bar, skeleton, and overlay variants.
+ *
+ * @note
+ * Framework-independent CSS.
+ * JavaScript or React controls loading state and progress where required.
+ */
+
+/* =========================================================
+   1. LOADER BASE
+   ========================================================= */
+
+.loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+}
+
+.loader-text {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+
+/* =========================================================
+   2. SPINNER LOADER
+   ========================================================= */
+
+.loader-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--brand-primary);
+    border-radius: var(--radius-full);
+    animation: loader-spin 0.75s linear infinite;
+}
+
+@keyframes loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   3. DOTS LOADER
+   ========================================================= */
+
+.loader-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.loader-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--brand-primary);
+    animation: loader-bounce 0.6s ease-in-out infinite alternate;
+}
+
+.loader-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loader-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes loader-bounce {
+    from {
+        opacity: 0.45;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+}
+
+
+/* =========================================================
+   4. PROGRESS BAR LOADER
+   ========================================================= */
+
+.loader-progress {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.loader-progress-bar {
+    width: 35%;
+    height: 100%;
+    background: var(--brand-primary);
+    border-radius: inherit;
+    animation: loader-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes loader-progress-indeterminate {
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+
+/* =========================================================
+   5. SKELETON LOADER
+   ========================================================= */
+
+.loader-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+}
+
+.loader-skeleton::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-surface),
+        transparent
+    );
+    transform: translateX(-100%);
+    animation: loader-shimmer 1.5s ease-in-out infinite;
+}
+
+.loader-skeleton-text {
+    width: 100%;
+    height: 12px;
+    margin-bottom: var(--space-2);
+}
+
+.loader-skeleton-title {
+    width: 60%;
+    height: 20px;
+    margin-bottom: var(--space-3);
+}
+
+.loader-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+}
+
+@keyframes loader-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* =========================================================
+   6. LOADER SIZE VARIANTS
+   ========================================================= */
+
+.loader-sm .loader-spinner {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+.loader-md .loader-spinner {
+    width: 32px;
+    height: 32px;
+}
+
+.loader-lg .loader-spinner {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+}
+
+.loader-sm .loader-dots span {
+    width: 5px;
+    height: 5px;
+}
+
+.loader-lg .loader-dots span {
+    width: 11px;
+    height: 11px;
+}
+
+
+/* =========================================================
+   7. LOADER COLOR VARIANTS
+   ========================================================= */
+
+.loader-light .loader-spinner {
+    border-color: rgb(255 255 255 / 30%);
+    border-top-color: var(--color-text-light);
+}
+
+.loader-light .loader-dots span {
+    background: var(--color-text-light);
+}
+
+.loader-primary .loader-spinner {
+    border-color: var(--brand-primary-soft);
+    border-top-color: var(--brand-primary);
+}
+
+.loader-primary .loader-dots span {
+    background: var(--brand-primary);
+}
+
+
+/* =========================================================
+   8. LOADER ALIGNMENT
+   ========================================================= */
+
+.loader-center {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+}
+
+.loader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-overlay, 1000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--overlay-light, rgb(0 0 0 / 12%));
+}
+
+.loader-overlay .loader {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================================================
+   9. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .loader-center {
+        padding: var(--space-4);
+    }
+
+    .loader-lg .loader-spinner {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+/* =========================================================
+   10. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-spinner,
+    .loader-dots span,
+    .loader-progress-bar,
+    .loader-skeleton::after {
+        animation-duration: 2.5s;
+        animation-iteration-count: 1;
+    }
+}

@@ -1,0 +1,377 @@
+
+/**
+ * @file header.css
+ * @brief Main website header layout.
+ *
+ * @purpose
+ * Defines the structure and appearance of the website header,
+ * including branding, logo, actions and responsive behavior.
+ *
+ * @note
+ * Navigation links and dropdown behavior belong in navigation.css.
+ * Colors, spacing, typography and shadows use centralized tokens.
+ */
+
+
+/* =========================================
+   1. Main Header
+========================================= */
+
+.site-header {
+    position: relative;
+    z-index: var(--z-header);
+
+    width: 100%;
+
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* Sticky Header */
+
+.site-header-sticky {
+    position: sticky;
+    top: 0;
+}
+
+
+/* Fixed Header */
+
+.site-header-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+
+/* =========================================
+   2. Header Container
+========================================= */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 80px;
+
+    gap: var(--space-4);
+}
+
+
+/* =========================================
+   3. Header Branding
+========================================= */
+
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    min-width: 0;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Logo */
+
+.header-logo {
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* Branding Text */
+
+.header-brand-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: var(--space-1);
+}
+
+
+/* Brand Title */
+
+.header-brand-title {
+    margin: 0;
+
+    color: var(--brand-primary);
+
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+
+/* Brand Subtitle */
+
+.header-brand-subtitle {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+}
+
+
+/* =========================================
+   4. Header Actions
+========================================= */
+
+.header-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--space-3);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   5. Header Action Button
+========================================= */
+
+.header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-2);
+
+    min-height: 40px;
+    padding-inline: var(--space-4);
+
+    background: transparent;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.header-action:hover {
+    background-color: var(--brand-primary-soft);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.header-action:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+
+/* Primary Action */
+
+.header-action-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--color-text-light);
+}
+
+.header-action-primary:hover {
+    background-color: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+    color: var(--color-text-light);
+}
+
+
+/* =========================================
+   6. Header Icon
+========================================= */
+
+.header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   7. Header Divider
+========================================= */
+
+.header-divider {
+    width: 1px;
+    height: 32px;
+
+    background-color: var(--color-border);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   8. Header Variants
+========================================= */
+
+/* Transparent Header */
+
+.header-transparent {
+    background-color: transparent;
+    border-bottom-color: transparent;
+}
+
+
+/* Elevated Header */
+
+.header-elevated {
+    box-shadow: var(--shadow-header);
+}
+
+
+/* Dark Header */
+
+.header-dark {
+    background-color: var(--brand-primary-dark);
+    color: var(--color-text-light);
+
+    border-bottom-color: var(--brand-primary);
+}
+
+.header-dark .header-brand-title {
+    color: var(--color-text-light);
+}
+
+.header-dark .header-brand-subtitle {
+    color: var(--color-text-light);
+}
+
+
+/* =========================================
+   9. Header Layout Variants
+========================================= */
+
+/* Centered Branding */
+
+.header-centered .header-inner {
+    justify-content: center;
+}
+
+.header-centered .header-actions {
+    position: absolute;
+    right: var(--page-padding);
+}
+
+
+/* Compact Header */
+
+.header-compact .header-inner {
+    min-height: 64px;
+}
+
+.header-compact .header-logo {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* =========================================
+   10. Responsive Design
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header-inner {
+        min-height: 68px;
+    }
+
+    .header-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .header-brand-title {
+        font-size: var(--text-lg);
+    }
+
+    .header-actions {
+        gap: var(--space-2);
+    }
+
+    .header-action {
+        min-height: 36px;
+        padding-inline: var(--space-3);
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .header-inner {
+        min-height: 60px;
+    }
+
+    .header-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-brand-title {
+        font-size: var(--text-base);
+    }
+
+    .header-brand-subtitle {
+        display: none;
+    }
+
+    .header-action-text {
+        display: none;
+    }
+
+    .header-actions {
+        gap: var(--space-2);
+    }
+}
+
+
+/* =========================================
+   11. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header-action {
+        transition: none;
+    }
+}

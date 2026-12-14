@@ -1,0 +1,162 @@
+/**
+ * @file display.css
+ * @brief Reusable display utility classes.
+ *
+ * @purpose
+ * Provides framework-independent utility classes to control
+ * the display behavior of HTML elements.
+ *
+ * @note
+ * Uses CSS utilities that can be reused across React, Django
+ * templates, Vue, and plain HTML projects.
+ */
+
+/* =========================================
+   DISPLAY TYPES
+========================================= */
+
+.d-none {
+    display: none !important;
+}
+
+.d-block {
+    display: block !important;
+}
+
+.d-inline {
+    display: inline !important;
+}
+
+.d-inline-block {
+    display: inline-block !important;
+}
+
+.d-flex {
+    display: flex !important;
+}
+
+.d-inline-flex {
+    display: inline-flex !important;
+}
+
+.d-grid {
+    display: grid !important;
+}
+
+.d-inline-grid {
+    display: inline-grid !important;
+}
+
+.d-table {
+    display: table !important;
+}
+
+.d-table-row {
+    display: table-row !important;
+}
+
+.d-table-cell {
+    display: table-cell !important;
+}
+
+/* =========================================
+   FLEX DISPLAY HELPERS
+========================================= */
+
+.d-flex-center {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.d-flex-column {
+    display: flex !important;
+    flex-direction: column;
+}
+
+.d-flex-row {
+    display: flex !important;
+    flex-direction: row;
+}
+
+/* =========================================
+   GRID DISPLAY HELPERS
+========================================= */
+
+.d-grid-center {
+    display: grid !important;
+    place-items: center;
+}
+
+/* =========================================
+   VISIBILITY-RELATED DISPLAY HELPERS
+========================================= */
+
+/**
+ * Hides an element visually and removes it
+ * from the document layout.
+ *
+ * Use .d-none when the element should not
+ * occupy any layout space.
+ */
+
+/* =========================================
+   RESPONSIVE DISPLAY UTILITIES
+========================================= */
+
+/* Small screens: up to 640px */
+@media (max-width: 640px) {
+    .d-sm-none {
+        display: none !important;
+    }
+
+    .d-sm-block {
+        display: block !important;
+    }
+
+    .d-sm-flex {
+        display: flex !important;
+    }
+
+    .d-sm-grid {
+        display: grid !important;
+    }
+}
+
+/* Medium screens: 641px to 1024px */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .d-md-none {
+        display: none !important;
+    }
+
+    .d-md-block {
+        display: block !important;
+    }
+
+    .d-md-flex {
+        display: flex !important;
+    }
+
+    .d-md-grid {
+        display: grid !important;
+    }
+}
+
+/* Large screens: above 1024px */
+@media (min-width: 1025px) {
+    .d-lg-none {
+        display: none !important;
+    }
+
+    .d-lg-block {
+        display: block !important;
+    }
+
+    .d-lg-flex {
+        display: flex !important;
+    }
+
+    .d-lg-grid {
+        display: grid !important;
+    }
+}

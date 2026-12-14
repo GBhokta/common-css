@@ -1,0 +1,236 @@
+
+/*
+ * File: typography.css
+ *
+ * @brief Centralized typography design tokens and global text styles.
+ * @purpose Maintain consistent typography throughout the application.
+ * @note Components should use these variables instead of hardcoded
+ *       font sizes, families and weights.
+ */
+
+
+/* ==========================================================================
+   1. FONT FAMILIES
+   ========================================================================== */
+
+:root {
+    --font-primary: "Inter", Arial, sans-serif;       /* Default application font */
+    --font-secondary: "Roboto", Arial, sans-serif;    /* Alternative interface font */
+    --font-heading: var(--font-primary);              /* Heading font */
+    --font-body: var(--font-primary);                 /* Body text font */
+    --font-monospace: "Consolas", "Courier New", monospace; /* Code font */
+}
+
+
+/* ==========================================================================
+   2. FONT WEIGHTS
+   ========================================================================== */
+
+:root {
+    --font-thin: 100;             /* Thin */
+    --font-extralight: 200;       /* Extra light */
+    --font-light: 300;            /* Light */
+    --font-regular: 400;          /* Regular */
+    --font-medium: 500;           /* Medium */
+    --font-semibold: 600;         /* Semi-bold */
+    --font-bold: 700;             /* Bold */
+    --font-extrabold: 800;        /* Extra bold */
+    --font-black: 900;            /* Black */
+}
+
+
+/* ==========================================================================
+   3. FONT SIZE SCALE
+   ========================================================================== */
+
+:root {
+    --text-xs: 0.75rem;           /* 12px */
+    --text-sm: 0.875rem;          /* 14px */
+    --text-base: 1rem;            /* 16px */
+    --text-lg: 1.125rem;          /* 18px */
+    --text-xl: 1.25rem;           /* 20px */
+    --text-2xl: 1.5rem;           /* 24px */
+    --text-3xl: 1.875rem;         /* 30px */
+    --text-4xl: 2.25rem;          /* 36px */
+    --text-5xl: 3rem;             /* 48px */
+    --text-6xl: 3.75rem;          /* 60px */
+    --text-7xl: 4.5rem;           /* 72px */
+    --text-8xl: 6rem;             /* 96px */
+}
+
+
+/* ==========================================================================
+   4. FLUID TYPOGRAPHY
+   Responsive font sizes that adapt to viewport width.
+   ========================================================================== */
+
+:root {
+    --text-display: clamp(2.75rem, 6vw, 5rem);   /* Large display headings */
+    --text-h1: clamp(2.25rem, 4vw, 3.5rem);      /* Page headings */
+    --text-h2: clamp(1.75rem, 3vw, 2.5rem);      /* Section headings */
+    --text-h3: clamp(1.375rem, 2vw, 1.875rem);   /* Subsection headings */
+}
+
+
+/* ==========================================================================
+   5. LINE HEIGHT SCALE
+   ========================================================================== */
+
+:root {
+    --leading-none: 1;            /* Compact line height */
+    --leading-tight: 1.2;         /* Tight headings */
+    --leading-snug: 1.375;        /* Compact headings */
+    --leading-normal: 1.5;        /* Standard text */
+    --leading-relaxed: 1.75;      /* Comfortable reading */
+    --leading-loose: 2;           /* Spacious text */
+}
+
+
+/* ==========================================================================
+   6. LETTER SPACING
+   ========================================================================== */
+
+:root {
+    --tracking-tighter: -0.05em;  /* Very tight spacing */
+    --tracking-tight: -0.025em;   /* Tight spacing */
+    --tracking-normal: 0;         /* Default spacing */
+    --tracking-wide: 0.025em;     /* Slightly expanded */
+    --tracking-wider: 0.05em;     /* Expanded */
+    --tracking-widest: 0.1em;     /* Widely spaced */
+}
+
+
+/* ==========================================================================
+   7. SEMANTIC TYPOGRAPHY TOKENS
+   ========================================================================== */
+
+:root {
+    --heading-font: var(--font-heading);
+    --body-font: var(--font-body);
+
+    --heading-weight: var(--font-bold);
+    --body-weight: var(--font-regular);
+
+    --heading-line-height: var(--leading-tight);
+    --body-line-height: var(--leading-relaxed);
+}
+
+
+/* ==========================================================================
+   8. DOCUMENT DEFAULTS
+   ========================================================================== */
+
+/* Default body typography */
+body {
+    font-family: var(--font-body);          /* Application font */
+    font-size: var(--text-base);             /* Standard text size */
+    font-weight: var(--body-weight);         /* Regular font weight */
+    line-height: var(--body-line-height);    /* Comfortable reading */
+}
+
+
+/* ==========================================================================
+   9. HEADING STYLES
+   ========================================================================== */
+
+/* Shared heading properties */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);        /* Heading font family */
+    font-weight: var(--heading-weight);      /* Heading font weight */
+    line-height: var(--heading-line-height); /* Compact heading spacing */
+    color: var(--color-text-primary);        /* Default heading colour */
+}
+
+/* Individual heading hierarchy */
+h1 {
+    font-size: var(--text-h1);               /* Main page heading */
+    letter-spacing: var(--tracking-tight);  /* Tight heading appearance */
+}
+
+h2 {
+    font-size: var(--text-h2);               /* Section heading */
+}
+
+h3 {
+    font-size: var(--text-h3);               /* Subsection heading */
+}
+
+h4 {
+    font-size: var(--text-xl);               /* Fourth-level heading */
+}
+
+h5 {
+    font-size: var(--text-lg);               /* Fifth-level heading */
+}
+
+h6 {
+    font-size: var(--text-base);             /* Sixth-level heading */
+}
+
+
+/* ==========================================================================
+   10. TEXT ELEMENTS
+   ========================================================================== */
+
+p {
+    font-size: var(--text-base);             /* Standard paragraph size */
+    line-height: var(--leading-relaxed);     /* Readable paragraph spacing */
+}
+
+small {
+    font-size: var(--text-sm);               /* Supporting information */
+}
+
+strong,
+b {
+    font-weight: var(--font-bold);           /* Emphasised text */
+}
+
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-monospace);      /* Monospaced text */
+}
+
+code {
+    font-size: 0.9em;                        /* Slightly smaller inline code */
+}
+
+
+/* ==========================================================================
+   11. TEXT UTILITIES
+   ========================================================================== */
+
+.text-left {
+    text-align: left;                        /* Align text left */
+}
+
+.text-center {
+    text-align: center;                      /* Centre text */
+}
+
+.text-right {
+    text-align: right;                       /* Align text right */
+}
+
+.text-justify {
+    text-align: justify;                     /* Justify text */
+}
+
+.text-uppercase {
+    text-transform: uppercase;               /* Uppercase text */
+}
+
+.text-lowercase {
+    text-transform: lowercase;               /* Lowercase text */
+}
+
+.text-capitalize {
+    text-transform: capitalize;               /* Capitalise words */
+}

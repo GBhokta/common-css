@@ -1,0 +1,273 @@
+/**
+ * @file cards.css
+ * @brief Reusable card component styles.
+ *
+ * @purpose
+ * Provides consistent card layouts for content, articles,
+ * events, statistics, galleries and dashboards.
+ *
+ * @note
+ * Uses centralized design tokens. No independent color
+ * or spacing scales should be introduced here.
+ */
+
+/* =========================================
+   1. Base Card
+========================================= */
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+    padding: var(--card-padding);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+/* =========================================
+   2. Card Sections
+========================================= */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+
+    margin-bottom: var(--space-4);
+}
+
+.card-body {
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+
+    border-top: 1px solid var(--color-border);
+}
+
+/* =========================================
+   3. Card Content
+========================================= */
+
+.card-title {
+    margin: 0;
+
+    color: var(--color-text-primary);
+    font-family: var(--heading-font);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+}
+
+.card-description {
+    margin-top: var(--space-2);
+
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+}
+
+/* =========================================
+   4. Card Image
+========================================= */
+
+.card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    object-fit: cover;
+    border-radius: var(--radius-image);
+}
+
+.card-image-wrapper {
+    overflow: hidden;
+    border-radius: var(--radius-image);
+}
+
+/* =========================================
+   5. Interactive Card
+========================================= */
+
+/**
+ * Use only when the card is clickable.
+ * Normal cards intentionally have no hover movement.
+ */
+
+.card-interactive {
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--brand-primary);
+}
+
+.card-interactive:focus-visible {
+    outline: 2px solid var(--brand-secondary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   6. Card Variants
+========================================= */
+
+/* Compact */
+
+.card-compact {
+    padding: var(--space-4);
+}
+
+/* Spacious */
+
+.card-spacious {
+    padding: var(--space-8);
+}
+
+/* Horizontal */
+
+.card-horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-6);
+}
+
+.card-horizontal .card-image-wrapper {
+    flex: 0 0 35%;
+}
+
+/* Elevated */
+
+.card-elevated {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Flat */
+
+.card-flat {
+    box-shadow: none;
+}
+
+/* =========================================
+   7. Card Grid
+========================================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: var(--space-6);
+}
+
+/* =========================================
+   8. Dashboard Statistic Card
+========================================= */
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    padding: var(--card-padding);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+.stat-card-label {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+.stat-card-value {
+    color: var(--color-text-primary);
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.stat-card-change {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+}
+
+/* =========================================
+   9. Responsive
+========================================= */
+
+@media (max-width: 768px) {
+    .card-horizontal {
+        flex-direction: column;
+    }
+
+    .card-horizontal .card-image-wrapper {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .card-spacious {
+        padding: var(--space-6);
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: var(--space-4);
+    }
+
+    .card-header,
+    .card-footer {
+        align-items: flex-start;
+    }
+
+    .stat-card-value {
+        font-size: var(--text-2xl);
+    }
+}
+
+/* =========================================
+   10. Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .card-interactive {
+        transition: none;
+    }
+
+    .card-interactive:hover {
+        transform: none;
+    }
+}

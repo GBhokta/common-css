@@ -1,0 +1,292 @@
+/**
+ * File: footer.css
+ *
+ * @brief Defines the website footer layout and appearance.
+ * @purpose Provide a reusable footer structure across different projects.
+ * @note All colors, spacing, typography, radius and shadows must use
+ *       centralized design tokens.
+ */
+
+/* ==========================================================================
+   1. FOOTER ROOT
+========================================================================== */
+
+/**
+ * @brief Main footer wrapper.
+ */
+.site-footer {
+    width: 100%;
+    background-color: var(--brand-primary-dark);
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   2. FOOTER CONTAINER
+========================================================================== */
+
+.footer-container {
+    width: 100%;
+    max-width: var(--container-2xl);
+    margin-inline: auto;
+    padding: var(--space-12) var(--page-padding);
+}
+
+/* ==========================================================================
+   3. FOOTER GRID
+========================================================================== */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-8);
+}
+
+/* ==========================================================================
+   4. FOOTER SECTIONS
+========================================================================== */
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+/* ==========================================================================
+   5. FOOTER BRAND
+========================================================================== */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.footer-brand-logo img {
+    width: var(--space-12);
+    height: var(--space-12);
+    object-fit: contain;
+}
+
+.footer-brand-title {
+    color: var(--color-text-light);
+    font-family: var(--heading-font);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+}
+
+.footer-description {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+}
+
+/* ==========================================================================
+   6. FOOTER HEADINGS
+========================================================================== */
+
+.footer-heading {
+    color: var(--color-text-light);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+}
+
+/* ==========================================================================
+   7. FOOTER LINKS
+========================================================================== */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-link {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--color-brand-secondary);
+}
+
+/* ==========================================================================
+   8. CONTACT INFORMATION
+========================================================================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+.footer-contact-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   9. SOCIAL LINKS
+========================================================================== */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--space-10);
+    height: var(--space-10);
+
+    color: var(--color-text-light);
+    background-color: var(--color-surface-overlay);
+    border-radius: var(--radius-full);
+
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.footer-social-link:hover {
+    color: var(--brand-primary-dark);
+    background-color: var(--color-brand-secondary);
+}
+
+/* ==========================================================================
+   10. FOOTER DIVIDER
+========================================================================== */
+
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    margin-block: var(--space-8);
+    background-color: var(--color-border);
+}
+
+/* ==========================================================================
+   11. FOOTER BOTTOM
+========================================================================== */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.footer-copyright {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+/* ==========================================================================
+   12. RESPONSIVE FOOTER
+========================================================================== */
+
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-container {
+        padding-block: var(--space-8);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================================
+   13. REDUCED MOTION
+========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .footer-social-link {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   SMALL MOBILE DEVICES
+========================================================================== */
+
+@media (max-width: 380px) {
+
+    .footer-container {
+        padding-inline: var(--space-4);
+    }
+
+    .footer-brand-title {
+        font-size: var(--text-lg);
+    }
+
+    .footer-socials {
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .footer-contact-item {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+========================================================================== */
+
+.footer-link:focus-visible,
+.footer-social-link:focus-visible {
+    outline: 2px solid var(--color-brand-secondary);
+    outline-offset: 3px;
+}

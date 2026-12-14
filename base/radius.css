@@ -1,0 +1,43 @@
+
+/*
+ * File: radius.css
+ *
+ * @brief Centralized border-radius design tokens.
+ * @purpose Maintain consistent corner rounding across the application.
+ * @note Components should use these variables instead of hardcoded values.
+ */
+
+
+/* ==========================================================================
+   1. BORDER RADIUS SCALE
+   ========================================================================== */
+
+:root {
+    --radius-none: 0;             /* Completely square corners */
+    --radius-xs: 2px;             /* Extremely subtle rounding */
+    --radius-sm: 4px;             /* Small elements and compact controls */
+    --radius-md: 8px;             /* Standard buttons and inputs */
+    --radius-lg: 12px;            /* Cards and panels */
+    --radius-xl: 16px;            /* Large cards and containers */
+    --radius-2xl: 24px;           /* Large feature sections */
+    --radius-3xl: 32px;           /* Decorative large surfaces */
+    --radius-full: 9999px;        /* Pills, circular buttons and avatars */
+}
+
+
+/* ==========================================================================
+   2. SEMANTIC BORDER RADIUS
+   Use these tokens according to component purpose.
+   ========================================================================== */
+
+:root {
+    --radius-button: var(--radius-md);       /* Standard buttons */
+    --radius-input: var(--radius-md);        /* Form controls */
+    --radius-card: var(--radius-lg);         /* Content cards */
+    --radius-modal: var(--radius-xl);        /* Modal dialogs */
+    --radius-dropdown: var(--radius-md);     /* Dropdown menus */
+    --radius-badge: var(--radius-full);      /* Status badges */
+    --radius-avatar: var(--radius-full);     /* Profile images */
+    --radius-image: var(--radius-lg);        /* Standard images */
+    --radius-section: var(--radius-xl);      /* Highlighted sections */
+}

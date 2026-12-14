@@ -1,0 +1,269 @@
+/**
+ * @file admin-navigation.css
+ * @brief Navigation styles for reusable admin applications.
+ *
+ * @purpose
+ * Provides navigation links, active states, nested menus,
+ * navigation groups and navigation indicators.
+ *
+ * @note
+ * Sidebar structure and positioning belong in admin-sidebar.css.
+ * This file handles navigation elements inside that structure.
+ */
+
+/* =========================================
+   NAVIGATION CONTAINER
+========================================= */
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.admin-navigation-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+
+.admin-navigation-heading {
+    margin: 0;
+    padding-inline: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold, 600);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* =========================================
+   NAVIGATION LIST
+========================================= */
+
+.admin-navigation-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-navigation-item {
+    position: relative;
+    width: 100%;
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.admin-navigation-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 42px;
+    padding: var(--space-2) var(--space-3);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium, 500);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.admin-navigation-link:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+}
+
+.admin-navigation-link.active,
+.admin-navigation-link[aria-current="page"] {
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-weight: var(--font-semibold, 600);
+}
+
+.admin-navigation-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   NAVIGATION ICON
+========================================= */
+
+.admin-navigation-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    font-size: var(--text-lg);
+}
+
+/* =========================================
+   NAVIGATION LABEL
+========================================= */
+
+.admin-navigation-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================
+   NAVIGATION BADGE
+========================================= */
+
+.admin-navigation-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    min-height: 20px;
+    padding-inline: var(--space-2);
+
+    border-radius: var(--radius-full);
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold, 600);
+}
+
+/* =========================================
+   EXPAND / COLLAPSE INDICATOR
+========================================= */
+
+.admin-navigation-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    margin-left: auto;
+
+    color: var(--color-text-muted);
+
+    transition: transform 0.2s ease;
+}
+
+.admin-navigation-item.is-expanded
+.admin-navigation-arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   NESTED NAVIGATION
+========================================= */
+
+.admin-navigation-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    margin: var(--space-2) 0 0;
+    padding: 0 0 0 var(--space-8);
+
+    list-style: none;
+}
+
+.admin-navigation-submenu .admin-navigation-link {
+    min-height: 36px;
+    font-size: var(--text-xs);
+}
+
+.admin-navigation-submenu .admin-navigation-icon {
+    width: 16px;
+    height: 16px;
+    font-size: var(--text-sm);
+}
+
+/* =========================================
+   NAVIGATION SEPARATOR
+========================================= */
+
+.admin-navigation-separator {
+    height: 1px;
+    margin-block: var(--space-3);
+    border: 0;
+    background: var(--color-border);
+}
+
+/* =========================================
+   DISABLED NAVIGATION
+========================================= */
+
+.admin-navigation-link:disabled,
+.admin-navigation-link.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* =========================================
+   COLLAPSED SIDEBAR SUPPORT
+========================================= */
+
+.admin-sidebar.is-collapsed .admin-navigation-heading,
+.admin-sidebar.is-collapsed .admin-navigation-label,
+.admin-sidebar.is-collapsed .admin-navigation-badge,
+.admin-sidebar.is-collapsed .admin-navigation-arrow {
+    display: none;
+}
+
+.admin-sidebar.is-collapsed .admin-navigation-link {
+    justify-content: center;
+    padding-inline: var(--space-2);
+}
+
+.admin-sidebar.is-collapsed .admin-navigation-submenu {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+    .admin-navigation-link {
+        min-height: 44px;
+    }
+
+    .admin-navigation-submenu {
+        padding-left: var(--space-6);
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-navigation-link,
+    .admin-navigation-arrow {
+        transition: none;
+    }
+}

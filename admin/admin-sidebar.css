@@ -1,0 +1,336 @@
+/**
+ * @file admin-sidebar.css
+ * @brief Reusable sidebar styles for admin applications.
+ *
+ * @purpose
+ * Provides a responsive navigation sidebar with expanded,
+ * collapsed and mobile states.
+ *
+ * @note
+ * Sidebar width tokens are defined locally as layout tokens.
+ * Colors, spacing, typography and z-index use global tokens.
+ */
+
+/* =========================================
+   SIDEBAR VARIABLES
+========================================= */
+
+:root {
+    --admin-sidebar-width: 260px;
+    --admin-sidebar-collapsed-width: 76px;
+}
+
+/* =========================================
+   SIDEBAR BASE
+========================================= */
+
+.admin-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--admin-sidebar-width);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    transition:
+        width 0.25s ease,
+        transform 0.25s ease;
+    z-index: var(--z-sidebar);
+}
+
+/* =========================================
+   SIDEBAR HEADER
+========================================= */
+
+.admin-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-text-primary);
+}
+
+.admin-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--brand-primary);
+    color: var(--color-text-light);
+}
+
+.admin-sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-sidebar-brand-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold, 600);
+    white-space: nowrap;
+}
+
+.admin-sidebar-brand-subtitle {
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   SIDEBAR BODY
+========================================= */
+
+.admin-sidebar-body {
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-4);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* =========================================
+   NAVIGATION GROUPS
+========================================= */
+
+.admin-sidebar-group {
+    margin-bottom: var(--space-6);
+}
+
+.admin-sidebar-group-title {
+    margin: 0 0 var(--space-3);
+    padding-inline: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold, 600);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* =========================================
+   NAVIGATION LIST
+========================================= */
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-sidebar-nav-item {
+    width: 100%;
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.admin-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 42px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium, 500);
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-sidebar-link:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+}
+
+.admin-sidebar-link.active,
+.admin-sidebar-link[aria-current="page"] {
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-weight: var(--font-semibold, 600);
+}
+
+/* =========================================
+   NAVIGATION ICONS AND LABELS
+========================================= */
+
+.admin-sidebar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    font-size: var(--text-lg);
+}
+
+.admin-sidebar-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-sidebar-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-size: var(--text-xs);
+}
+
+/* =========================================
+   NESTED NAVIGATION
+========================================= */
+
+.admin-sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: var(--space-1) 0 var(--space-2);
+    padding-left: var(--space-8);
+    list-style: none;
+}
+
+.admin-sidebar-submenu .admin-sidebar-link {
+    min-height: 36px;
+    font-size: var(--text-xs);
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.admin-sidebar-footer {
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* =========================================
+   COLLAPSED SIDEBAR
+========================================= */
+
+.admin-sidebar.is-collapsed {
+    width: var(--admin-sidebar-collapsed-width);
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar-brand-text,
+.admin-sidebar.is-collapsed .admin-sidebar-group-title,
+.admin-sidebar.is-collapsed .admin-sidebar-label,
+.admin-sidebar.is-collapsed .admin-sidebar-badge {
+    display: none;
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar-header,
+.admin-sidebar.is-collapsed .admin-sidebar-link {
+    justify-content: center;
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar-body,
+.admin-sidebar.is-collapsed .admin-sidebar-footer {
+    padding-inline: var(--space-3);
+}
+
+.admin-sidebar.is-collapsed .admin-sidebar-submenu {
+    display: none;
+}
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.admin-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--overlay-dark);
+}
+
+.admin-sidebar-overlay.is-visible {
+    display: block;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.admin-sidebar-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVE SIDEBAR
+========================================= */
+
+@media (max-width: 768px) {
+    .admin-sidebar,
+    .admin-sidebar.is-collapsed {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(var(--admin-sidebar-width), 85vw);
+        min-height: 100dvh;
+        transform: translateX(-100%);
+        z-index: var(--z-sidebar);
+    }
+
+    .admin-sidebar.is-mobile-open {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar.is-collapsed .admin-sidebar-brand-text,
+    .admin-sidebar.is-collapsed .admin-sidebar-group-title,
+    .admin-sidebar.is-collapsed .admin-sidebar-label,
+    .admin-sidebar.is-collapsed .admin-sidebar-badge {
+        display: initial;
+    }
+
+    .admin-sidebar.is-collapsed .admin-sidebar-header {
+        justify-content: space-between;
+    }
+
+    .admin-sidebar.is-collapsed .admin-sidebar-link {
+        justify-content: flex-start;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar,
+    .admin-sidebar-link {
+        transition: none;
+    }
+}
